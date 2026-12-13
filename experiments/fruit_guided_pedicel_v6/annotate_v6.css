@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+  body { font: 15px system-ui, sans-serif; margin: 0; background: #111918; color: #e6f1ed; }
+  header { padding: 18px 22px 12px; border-bottom: 1px solid #3a4b45; }
+  h1 { margin: 0 0 14px; font-size: 23px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+  button, input:not([type=checkbox]), select, textarea { font: inherit; color: inherit; background: #23312d; padding: 6px 9px; border: 1px solid #597167; border-radius: 5px; max-width: 100%; }
+  button { cursor: pointer; }
+  main { display: grid; grid-template-columns: minmax(460px, 1fr) minmax(310px, 380px); gap: 16px; padding: 16px; }
+  section, aside { background: #1a2421; padding: 12px; border-radius: 8px; min-width: 0; }
+  #viewport { overflow: auto; max-height: 76vh; background: #0b1110; margin-top: 9px; }
+  canvas { display: block; cursor: crosshair; }
+  [hidden] { display:none !important; }
+  #canvas { touch-action:none; }
+  #index { max-width:min(100%,420px); }
+  #objects, #links { max-height:38vh; overflow:auto; }
+  #issue { color:#f5cb8f; overflow-wrap:anywhere; }
+  aside > label { display: block; margin: 0 0 9px; }
+  h2 { font-size: 16px; margin: 12px 0 6px; }
+  p { margin: 8px 0 10px; }
+  small { color: #aec3ba; }
+  .row { margin: 6px 0; display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+  .row button { margin-left: auto; }
+  #notice { color: #f5cb8f; min-height: 21px; }
+  .seed-controls, .overlay-controls { margin-top: 9px; }
+  #assistStatus:empty, #maskStatus:empty, #draftStatus:empty, #mergeStatus:empty { display: none; }
+  #assistStatus, #maskStatus, #mergeStatus { color: #bfdad1; overflow-wrap: anywhere; }
+  fieldset { border: 1px solid #597167; border-radius: 5px; margin: 12px 0; }
+  fieldset label, #proposalSeenLabel { display: block; margin: 4px 0; }
+  button:disabled { cursor: default; opacity: .55; }
+  button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid #f5cb8f; outline-offset: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 9px; }
+  .legend span::before { content: ""; display: inline-block; width: 16px; margin: 0 4px 4px 0; border-top: 2px solid; }
+  .legend .verified { color: #54f19c; }
+  .legend .proposed { color: #fbbe63; }
+  .legend .proposed::before { border-top-style: dashed; }
+  .legend .legacy { color: #d1d9de; }
+  .progress { margin-top: 12px; }
+  summary { cursor: pointer; }
+  #progress table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  #progress th, #progress td { padding: 5px 8px; border-bottom: 1px solid #3a4b45; text-align: left; }
+  #proposals { max-height: 34vh; overflow: auto; }
+  .proposal { border-left: 3px solid #fbbe63; padding-left: 7px; }
+  .proposal small { flex-basis: 100%; overflow-wrap: anywhere; }
+  @media(max-width: 810px) { main { grid-template-columns: 1fr; } }

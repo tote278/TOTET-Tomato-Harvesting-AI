@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WUR 104 VAL — Human review</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101820;color:#edf2f7}body{margin:18px auto;padding:0 16px;max-width:1600px}h1{font-size:24px;margin:6px 0}p{line-height:1.5;margin:8px 0}.muted{color:#b6c6d3}.notice{padding:12px;border:1px solid #8b793f;background:#302c20;border-radius:7px}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}button,select,input{font:inherit;padding:7px;border:1px solid #607285;border-radius:4px;background:#1a2936;color:#fff}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}label{font-size:13px}input{width:230px}#case-select{max-width:100%;width:100%}.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pane{border:1px solid #536979;border-radius:6px;background:#182631;overflow:hidden}.pane h2{font-size:15px;margin:9px 12px}.pane canvas{display:block;width:100%;height:clamp(235px,32vh,440px);touch-action:none;background:#080e15;cursor:grab}.panel{padding:12px;border:1px solid #536979;border-radius:6px;margin:12px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:500px;overflow:auto}table{border-collapse:collapse;font-size:13px;width:100%}th,td{padding:6px;text-align:left;border-bottom:1px solid #405365}td{overflow-wrap:anywhere}.scroll{overflow:auto}a{color:#91d4ff}#status{min-height:1.5em;color:#ffdb75}#identity{font-size:19px;margin:10px 0}.tag{display:inline-block;padding:3px 7px;margin:3px;border-radius:4px;background:#2b4253;font-size:12px}#contact-sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;max-height:650px;overflow:auto}#contact-sheet img{width:100%;display:block}#contact-sheet button{font-size:12px;text-align:left}summary{cursor:pointer}.legend{font-size:13px}#counts{font-size:14px}@media(max-width:700px){.panels{grid-template-columns:1fr}body{padding:0 8px;margin:8px}h1{font-size:21px}}
+</style>
+<header><h1>WUR 104 VAL · Human review</h1>
+<p class="muted">RGB / published GT / FP32 PT / HEF · chỉ dùng kết quả đã lưu · PENDING_REVIEW</p></header>
+<div class="notice">Chưa có verdict. Coverage, annotation correctness và giải phẫu keypoint: UNKNOWN. Candidate records có thể trùng vùng giữa các hệ/ngưỡng; không phải số vật thể. Peduncle = cuống chùm; Petiole = cuống lá. READY_FOR_CUT=false.</div>
+<p id="counts"></p>
+<div class="bar" id="priorities"><span>Ưu tiên:</span></div>
+<div class="bar">
+<label>Loại case <select id="type"><option value="">Tất cả loại</option><option>PUBLISHED_STRUCTURAL_GT</option><option>NO_PUBLISHED_STRUCTURAL_GT</option><option>COVERAGE_CANDIDATE_RECORD</option></select></label>
+<label>Nhóm <select id="tag"><option value="">Tất cả nhóm</option></select></label>
+<label>Class <select id="class"><option value="">Tất cả</option><option>peduncle</option><option>petiole</option><option>structural</option></select></label>
+<label>Tìm image / ann / ID <input id="search" type="search" placeholder="image124 hoặc ann21911"></label>
+</div>
+<label>Review queue <select id="case-select"></select></label>
+<div class="bar"><button id="prev">← Previous</button><button id="next">Next →</button>
+<label>NMS point <select id="point"><option value="B">B · confidence 0.30 / IoU 0.70</option><option value="A">A · confidence 0.50 / IoU 0.70</option></select></label>
+<button id="fit">Fit whole image</button><button id="focus">Zoom target</button>
+<label><input id="neighbors" type="checkbox" checked style="width:auto"> Neighbor boxes</label>
+<label><input id="gt-context" type="checkbox" checked style="width:auto"> GT context on predictions</label>
+</div>
+<div id="identity"></div><div id="tags"></div><p id="status" role="status" aria-live="polite">Loading saved evidence…</p>
+<p class="legend">Cuộn để zoom, kéo để pan; bốn khung đồng bộ. GT: trắng nét đứt trên prediction. Prediction: <span style="color:#1eacd3">Peduncle xanh lam</span>, <span style="color:#ed5680">Petiole hồng</span>. Target: vàng. RGB giữ nguyên, không overlay.</p>
+<main class="panels">
+<section class="pane"><h2>SOURCE RGB · full resolution</h2><canvas id="rgb" aria-label="Source RGB"></canvas></section>
+<section class="pane"><h2>PUBLISHED GT · source annotation IDs</h2><canvas id="gt" aria-label="Published structural GT"></canvas></section>
+<section class="pane"><h2 id="fp32-title">FP32 PT · saved predictions</h2><canvas id="fp32" aria-label="Saved FP32 predictions"></canvas></section>
+<section class="pane"><h2 id="hef-title">HEF · saved predictions</h2><canvas id="hef" aria-label="Saved HEF predictions"></canvas></section>
+</main>
+<div class="panel"><h2 style="font-size:17px">Case evidence</h2><p id="observation"></p><div class="scroll"><table id="evidence"></table></div>
+<details><summary>Exact case / confidence / bbox / IoU / provenance / SHA</summary><pre id="detail"></pre></details></div>
+<details class="panel"><summary>Saved predictions on this image and point</summary><div class="scroll"><table id="predictions"></table></div></details>
+<details class="panel"><summary>104 ảnh · thumbnails published GT</summary><div id="contact-sheet"></div></details>
+<details class="panel"><summary>Protocol, provenance và giới hạn</summary>
+<p>IoU 0.45–0.55 chỉ là bộ lọc review gần ngưỡng. Matching gốc vẫn class-aware one-to-one IoU ≥ 0.50. Không suy nguyên nhân quantization/NMS/annotation từ bất đồng output. Nearest bbox không xác nhận cùng vật thể. Cả 88 GT BOTH_MATCH được giữ làm đối chứng; hàng đợi ưu tiên không đại diện tỷ lệ lỗi toàn bộ dataset.</p>
+<p>Trang chỉ đọc: không lưu verdict/notes, không gọi API, model hay server. Đánh giá thủ công phải được lưu riêng bằng quy trình versioned có reviewer và provenance trước khi sử dụng. Không thay dataset, threshold hoặc trạng thái phê duyệt.</p>
+<p><a href="review_queue.json">Queue JSON</a> · <a href="review_queue.csv">Queue CSV</a> · <a href="provenance.json">Provenance</a> · <a href="bundle_hashes.json">Bundle SHA256</a></p><pre id="provenance"></pre></details>
+<script id="queue-data" type="application/json">/* REVIEW_QUEUE_DATA */</script>
+<script src="reviewer_geometry_tools.js"></script><script src="review.js"></script>
+</html>

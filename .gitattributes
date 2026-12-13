@@ -1,0 +1,6 @@
+# Preserve the exact bytes of retained model bindings and historical algorithms.
+* -text
+*.md text eol=lf
+*.bib text eol=lf
+docs/evidence/*.csv text eol=lf
+docs/evidence/*.json text eol=lf

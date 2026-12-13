@@ -1,0 +1,46 @@
+{
+  "revision": "v6.4",
+  "status": "BLOCKED",
+  "source_review_sha256": "085454865da193ffcd04c8e873365c81b4080d6a15719c69dcdac75ba3939977",
+  "raw_counts": {
+    "viewed": 22,
+    "polygons_reviewed": 10,
+    "links_verified": 14,
+    "whole_image_reviewed": 9,
+    "reviewed": 19,
+    "touched": 33
+  },
+  "selected": [],
+  "comparisons": {
+    "archived": {
+      "refused": 20,
+      "correct": 14,
+      "wrong": 1
+    },
+    "old": {
+      "refused": 21,
+      "correct": 13,
+      "wrong": 1
+    },
+    "new": {
+      "refused": 19,
+      "correct": 15,
+      "wrong": 1
+    }
+  },
+  "human_verified": {
+    "file": "human_verified.json",
+    "sha256": "6183fb40781a90e412fcc57bf8ed18916230da53adc226c8cbef6b316a45ede2",
+    "images": 8
+  },
+  "independent_accuracy": "NOT_EVALUATED",
+  "development_missing_flags": {
+    "POSSIBLE_INCOMPLETE_COVERAGE": 159,
+    "MISSING_CALYX": 107,
+    "MISSING_PEDICEL": 135
+  },
+  "scene_independence": "UNKNOWN",
+  "PROTOCOL_PENDING": true,
+  "READY_FOR_CUT": false,
+  "execution_authorized": false
+}

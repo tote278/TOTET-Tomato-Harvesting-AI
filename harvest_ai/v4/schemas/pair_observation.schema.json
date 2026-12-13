@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:totet:v4:pair_observation_v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "totet.v4.pair_observation_v1"
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f-]{36}$"
+    },
+    "reviewed_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "\\S"
+    },
+    "review_episode_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f-]{36}$"
+    },
+    "catalog_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "protocol_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "frame_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "fruit_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+    },
+    "pedicel_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prediction_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fruit_bbox": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "identity": {
+      "enum": [
+        "SAME_TARGET",
+        "LOST",
+        "DIFFERENT_TARGET",
+        "UNKNOWN"
+      ]
+    },
+    "previous_event_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f-]{36}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "identity_evidence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "pattern": "\\S"
+    },
+    "ripeness": {
+      "enum": [
+        "FULLY_RIPE_OBSERVED",
+        "HALF_RIPE_OBSERVED",
+        "UNRIPE_OBSERVED",
+        "UNKNOWN"
+      ]
+    },
+    "morphology": {
+      "enum": [
+        "ELONGATED_OBSERVED",
+        "ROUND_OR_OTHER",
+        "UNKNOWN"
+      ]
+    },
+    "fruit_evidence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "pattern": "\\S"
+    },
+    "attachment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "VISIBLE",
+            "OCCLUDED",
+            "UNKNOWN"
+          ]
+        },
+        "xy": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "status",
+        "xy",
+        "evidence"
+      ]
+    },
+    "pedicel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "part_type": {
+          "enum": [
+            "individual_pedicel",
+            "peduncle",
+            "petiole",
+            "unresolved"
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "VISIBLE",
+            "PARTIAL",
+            "OCCLUDED",
+            "UNKNOWN"
+          ]
+        },
+        "segments": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 1000,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "part_type",
+        "visibility",
+        "segments",
+        "evidence"
+      ]
+    },
+    "association": {
+      "enum": [
+        "OBSERVED_CONTINUOUS",
+        "UNKNOWN",
+        "AMBIGUOUS",
+        "NEIGHBOR_PEDICEL"
+      ]
+    },
+    "association_evidence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "pattern": "\\S"
+    },
+    "difficulties": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "Y_CROSSING",
+          "LEAF_OCCLUSION",
+          "NEIGHBOR_FRUIT",
+          "BLUR",
+          "OTHER"
+        ]
+      }
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "pattern": "\\S"
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "pattern": "\\S"
+    },
+    "manual_inspection": {
+      "const": true
+    },
+    "single_fruit_attestation": {
+      "const": true
+    },
+    "review_status": {
+      "enum": [
+        "REVIEWED",
+        "NEEDS_RECHECK"
+      ]
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f-]{36}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "annotation_status": {
+      "const": "PROTOCOL_PENDING"
+    },
+    "gt_status": {
+      "const": "UNVERIFIED"
+    },
+    "execution_authorized": {
+      "const": false
+    },
+    "READY_FOR_CUT": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema",
+    "event_id",
+    "reviewed_utc",
+    "reviewer",
+    "review_episode_id",
+    "catalog_sha256",
+    "protocol_sha256",
+    "frame_id",
+    "source_sha256",
+    "fruit_id",
+    "pedicel_id",
+    "prediction_id",
+    "fruit_bbox",
+    "identity",
+    "previous_event_id",
+    "identity_evidence",
+    "ripeness",
+    "morphology",
+    "fruit_evidence",
+    "attachment",
+    "pedicel",
+    "association",
+    "association_evidence",
+    "difficulties",
+    "notes",
+    "evidence",
+    "manual_inspection",
+    "single_fruit_attestation",
+    "review_status",
+    "supersedes",
+    "annotation_status",
+    "gt_status",
+    "execution_authorized",
+    "READY_FOR_CUT"
+  ]
+}

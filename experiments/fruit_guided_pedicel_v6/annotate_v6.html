@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyệt nhãn cuống riêng V6.1.1</title>
+<link rel="stylesheet" href="annotate_v6.css">
+<header>
+  <a id="v64entry" href="/review-v64">Duyệt tiếp bản TOTET ngày 12/12 · V6.4</a>
+  <h1>Duyệt nhãn cuống riêng V6.1.1</h1>
+  <div class="controls">
+    <label>Review JSON <input type="file" id="review" accept=".json"></label>
+    <label>Thư mục images <input type="file" id="files" webkitdirectory multiple></label>
+    <button id="save" disabled>Xuất bản duyệt JSON</button>
+  </div>
+  <div class="controls seed-controls">
+    <label>Gộp tiến độ từ JSON <input type="file" id="merge" accept=".json" disabled></label>
+    <button id="mergeSeed" hidden disabled>Gộp bản sao seed10</button>
+  </div>
+  <p id="notice" role="status"></p>
+  <p id="draftStatus" role="status"></p>
+  <p id="mergeStatus" role="status"></p>
+</header>
+<main hidden id="workspace">
+<section>
+  <div class="controls">
+    <button id="prev">← Trước</button><select id="index" aria-label="Ảnh cần duyệt"></select><button id="next">Sau →</button>
+    <label id="splitField" hidden>Tập ảnh <select id="split"><option value="development">Train và validation</option><option value="test">Test · chỉ duyệt nhãn</option></select></label>
+    <label>Lọc <select id="filter">
+      <option value="all">Tất cả ảnh</option><option value="pending">Chưa kiểm toàn ảnh</option><option value="invalid">Polygon nguồn bị loại</option>
+      <option value="many">Nhiều quả trong ảnh</option><option value="missing">Nghi thiếu nhãn</option>
+      <option value="competing">Cuống cạnh tranh / mơ hồ</option><option value="occluded">Che khuất</option>
+      <option value="high">Nghi vấn cao</option><option value="medium">Nghi vấn vừa</option><option value="low">Nghi vấn thấp</option>
+      <option value="training">Có trong tập train đã xuất</option><option value="reviewed">Đã kiểm toàn ảnh</option>
+      <option value="seed">10 ảnh seed đã duyệt</option>
+      <option value="independent">Đánh giá độc lập · ẩn đề xuất</option></select></label>
+    <label>Thu phóng <input id="zoom" type="range" min="0.25" max="3" step=".25" value="1"></label>
+  </div>
+  <p id="imageinfo"></p>
+  <div class="controls" id="assistanceControls" hidden>
+    <button id="scan">Nạp kết quả quét dataset</button>
+    <button id="suggest">Đề xuất ảnh hiện tại</button>
+    <button id="batchSuggest">Nạp đề xuất hàng loạt</button>
+    <button id="nextHard">Ảnh khó tiếp theo</button>
+  </div>
+  <p id="assistStatus" role="status"></p>
+  <div class="controls">
+    <label>Công cụ <select id="tool"><option value="select">Chọn polygon</option><option value="vertex">Dời đỉnh</option><option value="draw">Vẽ polygon</option><option value="pan">Kéo ảnh</option></select></label>
+    <select id="label" aria-label="Lớp polygon mới"></select>
+    <button id="undo">Lùi một đỉnh</button><button id="finish">Đóng polygon</button>
+    <button id="clear">Bỏ nét đang vẽ</button>
+    <button id="undoEdit" disabled>Hoàn tác</button><button id="redoEdit" disabled>Làm lại</button>
+  </div>
+  <small>← / → chuyển ảnh. J sang ca khó. V chọn, E sửa đỉnh, D vẽ, H kéo ảnh. Enter đóng nét, Escape bỏ nét. Ctrl+Z / Ctrl+Y hoàn tác / làm lại. Ctrl+S xuất JSON.</small>
+  <div class="controls overlay-controls">
+    <label>Mask <select id="maskLayer"><option value="edited">Bản đang duyệt</option><option value="source">Mask nguồn</option><option value="ai">Mask AI đề xuất</option><option value="compare">Nguồn + AI</option></select></label>
+    <label id="maskMethodField" hidden>Phương pháp <select id="maskMethod"></select></label>
+    <label><input type="checkbox" id="showLinks" checked> Hiện đường nối</label>
+    <small class="legend"><span class="verified">Đã xác nhận</span><span class="proposed">Đề xuất · nét đứt</span><span class="legacy">Liên kết bản cũ</span></small>
+  </div>
+  <p id="maskStatus" role="status"></p>
+  <p id="issue"></p>
+  <fieldset id="v64panel" hidden>
+    <legend>Sửa instance và bổ sung nhãn</legend>
+    <button id="findFragments">Gợi ý nhóm mảnh</button> <select id="fragmentGroup" aria-label="Nhóm mảnh gợi ý"></select>
+    <button id="combine">Gộp các mảnh đã chọn</button> <button id="separate">Tách instance nhiều mảnh</button> <button id="divideRing">Tách polygon tại hai đỉnh</button>
+    <button id="promptBox">Khoanh vùng bằng hai góc</button> <button id="promptPos">Điểm dương</button> <button id="promptNeg">Điểm âm</button>
+    <button id="partBox">Lấy vùng quanh polygon đã chọn</button> <button id="attachBox">Lấy vùng tiếp giáp quả–đài</button>
+    <button id="modelHints">Gợi ý A Full và A ROI</button> <select id="hint" aria-label="Chọn gợi ý model"></select>
+    <button id="useHint">Dùng box gợi ý</button> <button id="sam">Đề xuất SAM</button>
+    <button id="adopt">Thêm mask vào bản nháp theo lớp đã chọn</button> <button id="resetPrompt">Xóa prompt</button>
+    <label><input type="checkbox" id="blind64"> Duyệt mù, ẩn trợ giúp AI</label>
+    <label><input type="checkbox" id="coverageCheck"> Đã đối chiếu các vùng thiếu nhãn với ảnh gốc sau khi sửa</label>
+    <p id="v64status" role="status"></p>
+  </fieldset>
+  <div id="viewport"><canvas id="canvas"></canvas></div>
+  <details class="progress"><summary>Tổng hợp tiến độ</summary><div id="progress"></div></details>
+</section>
+<aside>
+  <label>Người duyệt <input id="reviewer" autocomplete="off"></label>
+  <label>Nhóm cây hoặc phiên chụp <input id="group" placeholder="Để trống nếu không rõ"></label>
+  <label>Ghi chú nguồn nhóm, nhãn khó <textarea id="notes" rows="2"></textarea></label>
+  <fieldset id="reviewProgress">
+    <legend>Tiến độ ảnh</legend>
+    <label><input type="checkbox" id="viewed"> Đã xem ảnh</label>
+    <label><input type="checkbox" id="polygonsReviewed"> Đã duyệt polygon</label>
+    <label><input type="checkbox" id="linksVerified"> Đã rà soát và xác nhận liên kết</label>
+    <label><input type="checkbox" id="reviewed"> Đã kiểm toàn ảnh</label>
+    <small id="legacyReview"></small>
+  </fieldset>
+  <h2>Polygon</h2>
+  <button id="acceptPolygons">Chấp nhận tất cả polygon đang hiển thị</button>
+  <div id="objects"></div>
+  <h2>Liên kết theo quả</h2>
+  <p><small>Chọn cuống khi thấy rõ đường nối với đúng quả. Dùng che khuất, không thấy hoặc nhiều ứng viên cho các ca chưa xác nhận.</small></p>
+  <div class="controls"><button id="holdFruit">Giữ quả đã chọn</button><button id="pair">Gán phần đã chọn</button></div>
+  <p id="pairInfo"></p>
+  <div id="links"></div>
+  <div id="proposalPanel" hidden>
+    <h2>Liên kết tự đề xuất</h2>
+    <div id="proposals"></div>
+    <label id="proposalSeenLabel"><input type="checkbox" id="proposalSeen"> Đã xem các đề xuất đang hiển thị</label>
+    <button id="acceptProposals" disabled>Chấp nhận các đề xuất của ảnh này</button>
+  </div>
+  <h2>Đặc điểm ảnh</h2><div id="tags"></div>
+</aside>
+</main>
+<script defer src="annotate_v6.js"></script><script defer src="review-v64.js"></script>
+</html>

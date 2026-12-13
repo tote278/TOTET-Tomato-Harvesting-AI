@@ -1,0 +1,8 @@
+# Verified with Python 3.12 x64. Install a suitable PyTorch CUDA wheel first if desired.
+ultralytics==8.3.216
+torch==2.9.0
+torchvision==0.24.0
+numpy==2.0.1
+Pillow==11.3.0
+PyYAML==6.0.3
+pytest==8.4.2

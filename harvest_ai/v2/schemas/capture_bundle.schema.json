@@ -1,0 +1,1241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:totet:cherry-pedicel:capture-bundle:2.0.0-draft.1",
+  "title": "TOTET Cherry Pedicel V2 RGB Pilot ? biological PROTOCOL_PENDING",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "namespace": {
+      "const": "totet.cherry_pedicel.annotation_bundle"
+    },
+    "schema_version": {
+      "const": "2.0.0-draft.1"
+    },
+    "data_kind": {
+      "enum": [
+        "REAL_PILOT",
+        "SYNTHETIC_TEST"
+      ]
+    },
+    "synthetic_fixture": {
+      "type": "boolean"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+    },
+    "release_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+    },
+    "bundle_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+    },
+    "created_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capture": {
+      "$ref": "#/$defs/capture"
+    },
+    "protocol": {
+      "$ref": "#/$defs/protocol"
+    },
+    "source_files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source_file"
+      },
+      "minItems": 2
+    },
+    "source_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frame"
+      },
+      "minItems": 1
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      },
+      "minItems": 0
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      },
+      "minItems": 0
+    },
+    "associations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/association"
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      },
+      "minItems": 0
+    },
+    "review_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review_event"
+      },
+      "minItems": 0
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/coverage"
+      },
+      "minItems": 0
+    },
+    "cut_candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cut_candidate"
+      },
+      "minItems": 0
+    },
+    "coverage_complete": {
+      "const": false
+    },
+    "execution_authorized": {
+      "const": false
+    },
+    "READY_FOR_CUT": {
+      "const": false
+    }
+  },
+  "required": [
+    "namespace",
+    "schema_version",
+    "data_kind",
+    "synthetic_fixture",
+    "dataset_id",
+    "release_id",
+    "bundle_id",
+    "created_utc",
+    "capture",
+    "protocol",
+    "source_files",
+    "source_manifest_sha256",
+    "frames",
+    "entities",
+    "observations",
+    "associations",
+    "evidence",
+    "review_events",
+    "coverage",
+    "cut_candidates",
+    "coverage_complete",
+    "execution_authorized",
+    "READY_FOR_CUT"
+  ],
+  "$defs": {
+    "file_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ]
+    },
+    "source_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "role": {
+          "enum": [
+            "RAW_RGB",
+            "ORIENTED_RGB",
+            "PROTOCOL"
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes",
+        "role"
+      ]
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "PROTOCOL_PENDING",
+            "EXTERNALLY_CONFIRMED"
+          ]
+        },
+        "protocol_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approval": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reviewer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "approved_utc": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "reviewer",
+                "approved_utc",
+                "evidence_ids"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "protocol_id",
+        "source",
+        "approval"
+      ]
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "farm_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "plant_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "capture_session_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "truss_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "cultivar": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "split_group_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "unknown_reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12000
+          }
+        }
+      },
+      "required": [
+        "farm_id",
+        "plant_id",
+        "capture_session_id",
+        "truss_id",
+        "cultivar",
+        "split_group_id",
+        "unknown_reasons"
+      ]
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "frame_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "coordinate_convention": {
+          "const": "oriented_rgb_pixel_centers_xy_bbox_half_open"
+        },
+        "raw": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "exif_orientation": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "exif_orientation_present": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "path",
+            "sha256",
+            "width",
+            "height",
+            "exif_orientation",
+            "exif_orientation_present"
+          ]
+        },
+        "rgb": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ]
+        },
+        "raw_to_oriented": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "captured_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timestamp_raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "timestamp_status": {
+          "enum": [
+            "UNKNOWN",
+            "EXIF_WITH_OFFSET"
+          ]
+        },
+        "timestamp_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "camera_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "camera_make": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "camera_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "depth": {
+          "type": "null",
+          "description": "Reserved; RGB-D validation not implemented in this RGB pilot"
+        },
+        "import_provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tool": {
+              "const": "totet.v2.import_rgb"
+            },
+            "imported_utc": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "original_filename": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "original_path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            }
+          },
+          "required": [
+            "tool",
+            "imported_utc",
+            "original_filename",
+            "original_path"
+          ]
+        }
+      },
+      "required": [
+        "frame_id",
+        "width",
+        "height",
+        "coordinate_convention",
+        "raw",
+        "rgb",
+        "raw_to_oriented",
+        "captured_utc",
+        "timestamp_raw",
+        "timestamp_status",
+        "timestamp_reason",
+        "camera_id",
+        "camera_make",
+        "camera_model",
+        "depth",
+        "import_provenance"
+      ]
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "entity_type": {
+          "enum": [
+            "fruit",
+            "individual_pedicel",
+            "peduncle",
+            "rachis",
+            "petiole",
+            "main_stem",
+            "leaf",
+            "support_string",
+            "clip",
+            "unresolved_support_structure"
+          ]
+        },
+        "identity_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entity_id",
+        "entity_type",
+        "identity_evidence_ids"
+      ]
+    },
+    "landmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "fruit_attachment",
+            "pedicel_support_junction",
+            "abscission_zone"
+          ]
+        },
+        "presence": {
+          "enum": [
+            "present",
+            "absent_confirmed",
+            "unknown"
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "visible",
+            "partially_occluded",
+            "fully_occluded",
+            "out_of_frame",
+            "unknown"
+          ]
+        },
+        "localization_status": {
+          "enum": [
+            "observed",
+            "cross_view_measured",
+            "unlocalized",
+            "not_applicable"
+          ]
+        },
+        "xy_px": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "xyz_m": {
+          "type": "null"
+        },
+        "evidence_basis": {
+          "enum": [
+            "direct_rgb",
+            "verified_multiview_geometry",
+            null
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "name",
+        "presence",
+        "visibility",
+        "localization_status",
+        "xy_px",
+        "xyz_m",
+        "evidence_basis",
+        "reason",
+        "evidence_ids"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "frame_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          },
+          "minItems": 1
+        },
+        "observation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          },
+          "minItems": 0
+        },
+        "source_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "kind": {
+          "enum": [
+            "direct_rgb",
+            "verified_multiview_geometry",
+            "protocol_document"
+          ]
+        },
+        "annotator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "recorded_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        }
+      },
+      "required": [
+        "evidence_id",
+        "frame_ids",
+        "observation_ids",
+        "source_hashes",
+        "kind",
+        "annotator",
+        "recorded_utc",
+        "notes"
+      ]
+    },
+    "association": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "association_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "fruit_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "pedicel_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_pedicel_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          },
+          "minItems": 0
+        },
+        "status": {
+          "enum": [
+            "unreviewed",
+            "verified",
+            "ambiguous",
+            "rejected",
+            "unknown"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          },
+          "minItems": 0
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        }
+      },
+      "required": [
+        "association_id",
+        "fruit_id",
+        "pedicel_id",
+        "candidate_pedicel_ids",
+        "status",
+        "evidence_ids",
+        "reason"
+      ]
+    },
+    "review_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "review_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "collection": {
+              "enum": [
+                "observations",
+                "associations",
+                "coverage",
+                "cut_candidates",
+                "entities"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+            },
+            "field_path": {
+              "type": "string",
+              "pattern": "^(|/.*)$"
+            }
+          },
+          "required": [
+            "collection",
+            "id",
+            "field_path"
+          ]
+        },
+        "verdict": {
+          "enum": [
+            "DRAFT_SAVED",
+            "AMBIGUOUS",
+            "UNKNOWN",
+            "UNCLEAR",
+            "GT_CORRECT",
+            "GT_INCORRECT"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "reviewed_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          },
+          "minItems": 0
+        },
+        "protocol_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supersedes_event_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "review_id",
+        "target",
+        "verdict",
+        "reviewer",
+        "reviewed_utc",
+        "notes",
+        "evidence_ids",
+        "protocol_sha256",
+        "supersedes_event_id"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coverage_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "frame_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "task": {
+          "enum": [
+            "fruit",
+            "individual_pedicel",
+            "association",
+            "landmark",
+            "all"
+          ]
+        },
+        "region_xyxy_px": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "unknown",
+            "partial",
+            "complete"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "coverage_id",
+        "frame_id",
+        "task",
+        "region_xyxy_px",
+        "status",
+        "evidence_ids"
+      ]
+    },
+    "cut_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "fruit_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "pedicel_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "association_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "frame_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "xy_px": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "xyz_m": {
+          "type": "null"
+        },
+        "status": {
+          "enum": [
+            "PROPOSED_2D",
+            "PENDING_3D",
+            "REJECTED_GEOMETRY",
+            "ASSESSED_OFFLINE"
+          ]
+        },
+        "geometry_basis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "recorded_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          },
+          "minItems": 0
+        },
+        "uncertainty_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "READY_FOR_CUT": {
+          "const": false
+        }
+      },
+      "required": [
+        "candidate_id",
+        "fruit_id",
+        "pedicel_id",
+        "association_id",
+        "frame_id",
+        "xy_px",
+        "xyz_m",
+        "status",
+        "geometry_basis",
+        "reviewer",
+        "recorded_utc",
+        "evidence_ids",
+        "uncertainty_reason",
+        "execution_authorized",
+        "READY_FOR_CUT"
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "frame_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "entity_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "presence": {
+          "enum": [
+            "present",
+            "absent_confirmed",
+            "unknown"
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "visible",
+            "partially_occluded",
+            "fully_occluded",
+            "out_of_frame",
+            "unknown"
+          ]
+        },
+        "localization_status": {
+          "enum": [
+            "observed",
+            "cross_view_measured",
+            "unlocalized",
+            "not_applicable"
+          ]
+        },
+        "evidence_basis": {
+          "enum": [
+            "direct_rgb",
+            "verified_multiview_geometry",
+            null
+          ]
+        },
+        "bbox_xyxy_px": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visible_polygons": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3
+          },
+          "minItems": 0
+        },
+        "visible_segments": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2
+          },
+          "minItems": 0
+        },
+        "landmarks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/landmark"
+          },
+          "minItems": 0
+        },
+        "occlusion_causes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "leaf",
+              "fruit",
+              "structure",
+              "tool",
+              "self",
+              "unknown"
+            ]
+          },
+          "minItems": 0
+        },
+        "ripeness": {
+          "enum": [
+            "ripe",
+            "partially_ripe",
+            "unripe",
+            "unknown",
+            null
+          ]
+        },
+        "morphology": {
+          "enum": [
+            "elongated",
+            "round",
+            "unknown",
+            null
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          },
+          "minItems": 0
+        },
+        "annotation_status": {
+          "enum": [
+            "PROTOCOL_PENDING",
+            "PROTOCOL_CONFIRMED"
+          ]
+        }
+      },
+      "required": [
+        "observation_id",
+        "frame_id",
+        "entity_id",
+        "presence",
+        "visibility",
+        "localization_status",
+        "evidence_basis",
+        "bbox_xyxy_px",
+        "visible_polygons",
+        "visible_segments",
+        "landmarks",
+        "occlusion_causes",
+        "ripeness",
+        "morphology",
+        "evidence_ids",
+        "annotation_status"
+      ]
+    }
+  }
+}

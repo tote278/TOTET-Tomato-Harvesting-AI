@@ -1,0 +1,21 @@
+{
+  "schema": "wur_validation_grid_v1",
+  "split": "val",
+  "selection_rule": "expanded_roi only: all-GT all-labelled-points PCK geometry pass, then all-GT PCK, then Detect F1; original order breaks exact ties",
+  "design": "one parameter at a time around the frozen engineering baseline; no test-result optimisation",
+  "candidates": [
+    {"id": "baseline", "overrides": {}},
+    {"id": "detect_conf_030", "overrides": {"detect_conf": 0.3}},
+    {"id": "detect_conf_070", "overrides": {"detect_conf": 0.7}},
+    {"id": "pose_conf_015", "overrides": {"pose_conf": 0.15}},
+    {"id": "pose_conf_040", "overrides": {"pose_conf": 0.4}},
+    {"id": "keypoint_conf_025", "overrides": {"keypoint_conf": 0.25}},
+    {"id": "keypoint_conf_075", "overrides": {"keypoint_conf": 0.75}},
+    {"id": "context_000", "overrides": {"context_margin": 0.0}},
+    {"id": "context_030", "overrides": {"context_margin": 0.3}},
+    {"id": "association_iou_020", "overrides": {"association_iou": 0.2}},
+    {"id": "association_iou_050", "overrides": {"association_iou": 0.5}},
+    {"id": "association_gap_005", "overrides": {"association_gap": 0.05}},
+    {"id": "association_gap_025", "overrides": {"association_gap": 0.25}}
+  ]
+}

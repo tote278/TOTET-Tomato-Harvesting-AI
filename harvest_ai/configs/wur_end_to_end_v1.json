@@ -1,0 +1,38 @@
+{
+  "schema": "wur_end_to_end_config_v1",
+  "status": "EXPERIMENTAL_UNREVIEWED",
+  "metrics_status": "PROVISIONAL",
+  "threshold_origin": "ENGINEERING_DEFAULTS_FROZEN_BEFORE_SMOKE_NOT_VALIDATION_CALIBRATED",
+  "test_set_tuning": false,
+  "models": {
+    "detect": {
+      "path": "harvest_ai/models/wur_structural_dev_only/detect/runs/EXPERIMENTAL_UNREVIEWED-20261030-212340-898964-dfa409/weights/best.pt",
+      "sha256": "f5a99d4bfa106d4ea360756cdb67fa5b61385ff02f78a22113b36cdea6e4fab8"
+    },
+    "peduncle_pose": {
+      "path": "harvest_ai/models/wur_structural_dev_only/peduncle_pose/runs/EXPERIMENTAL_UNREVIEWED-20261030-221250-759859-83972a/weights/best.pt",
+      "sha256": "ff184f90f07984ed94b1300dc80c57afbea2cbd3a47337bb763a6a8dc57b7c84"
+    },
+    "petiole_pose": {
+      "path": "harvest_ai/models/wur_structural_dev_only/petiole_pose/runs/EXPERIMENTAL_UNREVIEWED-20261030-225100-995032-db84ae/weights/best.pt",
+      "sha256": "5500380f3b22ec3f04cbeb1e2e4b4372108a97b93bb2356a6261413b7aad20d5"
+    }
+  },
+  "parameters": {
+    "detect_conf": 0.5,
+    "detect_nms_iou": 0.7,
+    "pose_conf": 0.25,
+    "pose_nms_iou": 0.7,
+    "keypoint_conf": 0.5,
+    "required_keypoints": 6,
+    "context_margin": 0.15,
+    "min_roi_side": 8,
+    "association_iou": 0.3,
+    "association_gap": 0.15,
+    "match_iou": 0.5,
+    "gt_ambiguity_gap": 0.1,
+    "pck_diagonal": 0.05,
+    "imgsz": 640,
+    "max_det": 300
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V6.2 · Phân tích quả và cuống</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/research_dashboard.css"></head>
+<body><header class="page-header"><div><h1>Phân tích quả và cuống <span>V6.2</span></h1><p>Phòng nghiên cứu ảnh tĩnh và RGB-D đã ghi</p></div>
+<nav><a href="/review-v64">Duyệt nhãn TOTET V6.4</a> · <a href="/v63-review">20 ca ưu tiên V6.3</a> · <a href="/review">Duyệt nhãn COCO ↗</a></nav></header>
+<main><div class="toolbar source"><button id="prev">← Trước</button><select id="frameList" aria-label="Ảnh nguồn"></select><button id="next">Sau →</button></div>
+<div class="layout"><section class="viewer" aria-label="Khung ảnh nghiên cứu">
+<div class="toolbar"><label>Hiển thị <select id="view"><option value="rgb">RGB gốc</option><option value="laboro">Laboro</option>
+<option value="v6_seg">V6 Segmentation</option><option value="trace">Pedicel skeleton</option><option value="v6_pose">V6 Pose</option>
+<option value="wur_detect">WUR</option><option value="fusion">Fusion</option><option value="depth">Depth / XYZ</option></select></label>
+<label><input type="checkbox" id="crop"> Phóng ROI kỹ thuật số</label></div>
+<div class="picture"><canvas id="image" width="1" height="1" tabindex="0" aria-label="Ảnh nghiên cứu"></canvas></div>
+<p id="status" role="status">Đang mở nguồn ảnh…</p>
+<div class="toolbar"><fieldset id="layers"><legend>Lớp phủ trong Fusion</legend></fieldset></div>
+<div class="toolbar"><button id="savePng">Lưu ảnh đang xem</button><button id="saveJson">Lưu evidence JSON</button></div>
+<section id="comparison" hidden><h2>Đối chiếu trên cùng ảnh và mục tiêu</h2><div id="comparisonGrid"></div></section>
+</section><aside class="inspector"><section><h2>Suy luận trên ảnh</h2><p>Chọn model rồi bấm Chạy. Đổi lớp hiển thị dùng kết quả hiện có.</p>
+<fieldset id="models"><legend>Model</legend></fieldset><fieldset id="checkpoints"><legend>Checkpoint phân đoạn V6.2</legend></fieldset>
+<button id="run">Chạy lựa chọn</button></section>
+<section><h2>Quả mục tiêu Laboro</h2><select id="target" aria-label="Quả chín dự đoán"></select><div class="row"><button id="lock">Khóa quả</button><button id="release">Nhả khóa</button></div><p id="targetInfo"></p></section>
+<section><h2>Adaptive ROI V6.3</h2>
+<label><input type="checkbox" id="adaptiveMode"> Bật chế độ nghiên cứu</label>
+<div id="adaptiveControls" hidden>
+<label><input type="checkbox" id="adaptiveFallback"> Dùng A Full khi chưa đủ bối cảnh</label>
+<button id="runAdaptive">Chạy trên quả đã khóa</button>
+<label>Mask <select id="adaptiveModel" aria-label="Mask V6.3"></select></label>
+<p id="adaptiveSummary" role="status"></p>
+<ol id="adaptiveHistory"></ol>
+</div></section>
+<section><h2>Bằng chứng</h2><dl id="detail"></dl><output id="pixel"></output></section>
+<section id="episodePanel" hidden><h2>Quan sát theo lượt</h2><p id="episodeState" role="status"></p>
+<div id="observationPicker">
+<label>Ảnh kế tiếp <select id="observationFrame"></select></label>
+<div class="row"><button id="openObservation">Mở ảnh quan sát</button><button id="returnAnchor">Về ảnh khóa</button></div>
+<label>Thêm ảnh gốc JPEG hoặc PNG <input type="file" id="uploadObservation" accept="image/jpeg,image/png"></label>
+</div>
+<div id="observationForm" hidden>
+<label>Loại ảnh <select id="observationKind"><option value="">Chọn loại ảnh</option><option value="NATIVE_NEW_VIEW">Ảnh gốc từ góc nhìn khác</option><option value="DIGITAL_ROI">Crop hoặc phóng kỹ thuật số</option></select></label>
+<label>Định danh qua góc nhìn <select id="identity"><option value="UNKNOWN">Chưa xác định</option><option value="REVIEWED_SAME_FRUIT">Đã đối chiếu cùng quả</option><option value="DIFFERENT">Quả khác</option></select></label>
+<label>Người đối chiếu <input id="identityReviewer" maxlength="120"></label>
+<label>Dấu hiệu nhận dạng <textarea id="identityNote" maxlength="1000" rows="2"></textarea></label>
+<label>Phân đoạn cho evidence <select id="observationModel"></select></label>
+<div class="row"><button id="requestView">Bắt đầu lượt quan sát</button><button id="recordView">Ghi quan sát</button></div>
+</div><ol id="viewHistory"></ol><button id="saveEpisode">Lưu lượt quan sát JSON</button>
+<details id="manualRemoval"><summary>Ghi nhận đã lấy quả bằng tay</summary>
+<label>Người xác nhận <input id="removalReviewer" maxlength="120"></label>
+<label>Ghi chú <textarea id="removalNote" maxlength="1000" rows="2"></textarea></label>
+<label><input type="checkbox" id="removalConfirmed">Tôi đã quan sát quả mục tiêu được lấy bằng tay</label>
+<label>Ảnh mới sau khi lấy quả <select id="rescanFrame"></select></label>
+<button id="rescan">Lưu lượt và mở ảnh mới</button></details></section>
+<section><h2>Ca cần xem lại</h2><p id="noIssues">Chưa ghi nhận ca trong lượt xem này.</p><div id="errors"></div></section>
+</aside></div></main><script src="/adaptive-overlay.js"></script><script src="/research_dashboard.js"></script></body></html>

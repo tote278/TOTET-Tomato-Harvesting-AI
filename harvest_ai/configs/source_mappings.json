@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "policy": "Unknown source classes remain unconverted; no inferred fruit/pedicel/shape semantics.",
+  "sources": {
+    "mendeley_cherry_v1/dataset1": {
+      "source_task": "YOLO detection",
+      "source_split_names": ["train", "val"],
+      "source_class_ids": [0, 1],
+      "source_class_names": null,
+      "mapping": {"0": null, "1": null},
+      "decision": "REVIEW_REQUIRED; no class-name file and no validated target ripeness mapping"
+    },
+    "mendeley_cherry_v1/dataset2": {
+      "source_task": "YOLO pose/keypoint",
+      "source_split_names": ["train", "val"],
+      "source_class_ids": [0],
+      "source_class_names": null,
+      "keypoints_per_instance": 1,
+      "keypoint_name": null,
+      "visibility_codes_observed": [0, 2],
+      "mapping": {"0": null},
+      "decision": "REVIEW_REQUIRED; one unnamed keypoint is not an explicit fruit-pedicel relation or cut candidate"
+    },
+    "wur_tomato_greenhouse@23aaed91f04daf6871b145f25635e08ce9312710": {
+      "tomato": {"canonical": "fruit", "ripeness": "unknown", "shape": "unknown", "decision": "WUR structural task only; user-confirmed fruit category, no ripeness or grape morphology inference"},
+      "MainStem": {"canonical": "main_stem", "decision": "safe plant-part name correspondence; retain source geometry"},
+      "6kp_peduncle": {"canonical": "peduncle", "keypoints": ["Mtop", "JP", "Mdown", "Pd_end", "edge", "Pd"], "decision": "keep as cluster peduncle; never relabel as individual fruit pedicel"},
+      "6kp_petiole": {"canonical": "petiole", "keypoints": ["Mtop", "JP", "Mdown", "Pd", "edge", "Pd_end"], "decision": "keep as leaf petiole; never link to a fruit by proximity"},
+      "images_not_in_coco": {"canonical": null, "decision": "annotation coverage unknown; never use as background"}
+    }
+  }
+}

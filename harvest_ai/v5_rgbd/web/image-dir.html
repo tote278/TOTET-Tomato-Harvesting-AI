@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ZED 2 · Nghiên cứu từ thư mục ảnh</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/image-dir.css">
+  <script src="/image-dir.js" defer></script>
+</head>
+<body class="image-dir">
+  <main>
+    <header class="image-heading">
+      <p class="muted">Totet · V5 / V5.2</p>
+      <h1>Thư mục ảnh nghiên cứu</h1>
+      <p class="image-scope">RESEARCH_ONLY · RGB_ONLY · NO_DEPTH_VALIDATION</p>
+    </header>
+    <div class="image-layout">
+      <section class="viewer" aria-label="Ảnh nghiên cứu">
+        <div class="toolbar image-toolbar">
+          <div class="image-navigation">
+            <button id="image-prev" type="button" aria-label="Ảnh trước" disabled>←</button>
+            <select id="image-select" aria-label="Ảnh trong thư mục" disabled></select>
+            <button id="image-next" type="button" aria-label="Ảnh tiếp theo" disabled>→</button>
+          </div>
+          <div class="image-views" aria-label="Chế độ xem">
+            <button type="button" data-image-view="original" aria-pressed="false" disabled>Ảnh gốc</button>
+            <button type="button" data-image-view="overlay.png" aria-pressed="true" disabled>Overlay</button>
+          </div>
+        </div>
+        <div class="image-stage">
+          <img id="image-preview" alt="Ảnh đang chọn" hidden>
+          <p id="image-placeholder">Đang tải thư mục…</p>
+        </div>
+        <footer class="image-caption">
+          <span id="image-dimensions" class="muted"></span>
+          <a id="image-export" class="download" hidden>Tải kết quả ZIP</a>
+        </footer>
+      </section>
+      <aside class="inspector image-side">
+        <section>
+          <h2>Quả phát hiện</h2>
+          <p id="image-help" class="muted"></p>
+          <div id="image-fruits" aria-label="Các quả dự đoán"></div>
+        </section>
+        <section id="image-review" hidden>
+          <h2>Quả đã chọn</h2>
+          <p id="image-selected"></p>
+          <p id="image-branch" class="muted"></p>
+          <ul id="image-reasons"></ul>
+          <button id="image-clear" type="button">Bỏ chọn</button>
+        </section>
+        <section id="image-structure" hidden>
+          <h2>Cấu trúc WUR</h2>
+          <p id="image-structure-count"></p>
+          <p class="muted">Peduncle: cuống chùm. Petiole: cuống lá.</p>
+          <p class="muted">Nét tím trên overlay là nhánh ứng viên 2D của quả đã chọn.</p>
+        </section>
+      </aside>
+    </div>
+    <p id="image-notice" class="muted" role="status"></p>
+  </main>
+</body>
+</html>

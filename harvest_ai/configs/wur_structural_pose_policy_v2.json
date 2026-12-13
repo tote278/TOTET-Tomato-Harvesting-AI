@@ -1,0 +1,43 @@
+{
+  "schema": "wur_structural_pose_evaluation_policy_v2",
+  "metric_protocol": "WUR_GT_VISIBILITY_MASK_V2",
+  "source_coco_sha256": "7e60ec7e1f721b9ae32496aef231977be2c687b5b37e62609eeaf7fc4b17d1a9",
+  "derivative_manifest_sha256": "7934c1941f0d0bb04f0f7960f1bf9db668567dcbbb168189387ecaf5f683f87f",
+  "evidence_file": "harvest_ai\\reports\\wur_e2e_diagnosis_20261031\\offline\\visibility_audit.json",
+  "evidence_sha256": "eff29398fa15ea601f77dcbb75ec895f073aed96692d77cabb2dbc1e4a50125a",
+  "schema_keypoint_order": {
+    "6kp_peduncle": [
+      "Mtop",
+      "JP",
+      "Mdown",
+      "Pd_end",
+      "edge",
+      "Pd"
+    ],
+    "6kp_petiole": [
+      "Mtop",
+      "JP",
+      "Mdown",
+      "Pd",
+      "edge",
+      "Pd_end"
+    ]
+  },
+  "rule": "For every GT instance, require confidence only at original keypoint indices with GT visibility1 or2; v0 gives no accuracy credit; all6 outputs remain intact",
+  "valid_GT_visibility": [
+    1,
+    2
+  ],
+  "global_keypoint_blacklist": [],
+  "petiole_Pd_end": "Sparse, not absent: source train1/994; derivative train1/803; val/test0; annotation21957 retained",
+  "rare_valid_label_must_be_scored": true,
+  "excluded_points_are_predicted_correct": false,
+  "structural_evaluability_is_geometry_accuracy": false,
+  "structural_geometry_pass": "all GT-valid points satisfy fixed PCK and confidence with unambiguous instance match",
+  "legacy_six_of_six_retained": true,
+  "READY_FOR_CUT": false,
+  "scene_independence": "UNKNOWN",
+  "metrics_status": "PROVISIONAL",
+  "thresholds_changed_from_test": false,
+  "model_improvement_claim": false
+}

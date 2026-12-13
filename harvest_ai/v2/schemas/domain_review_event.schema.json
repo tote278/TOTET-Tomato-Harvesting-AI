@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Separate manual elongated domain observation v1, never GT or training approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "event_id", "reviewer", "reviewed_utc", "case_id", "case_sha256", "scope", "target", "binding", "decision", "review_status", "notes", "evidence", "manual_inspection", "single_fruit_confirmed", "supersedes", "training_authorized", "coverage_approval", "PROTOCOL_PENDING", "READY_FOR_CUT"],
+  "properties": {
+    "schema": {"const": "totet.v2.elongated_domain_observation_v1"},
+    "event_id": {"type": "string"}, "reviewed_utc": {"type": "string"},
+    "reviewer": {"type": "string", "minLength": 1, "maxLength": 160},
+    "case_id": {"type": "string"}, "case_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "scope": {"enum": ["FRUIT", "IMAGE_OVERVIEW"]},
+    "target": {
+      "type": "object", "additionalProperties": false,
+      "required": ["target_id", "roi_xyxy_px", "description"],
+      "properties": {
+        "target_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "roi_xyxy_px": {"anyOf": [{"type": "null"}, {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}}]},
+        "description": {"type": "string", "minLength": 1, "maxLength": 1600}
+      }
+    },
+    "binding": {"type": "object"},
+    "decision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["morphology", "size_confirmation", "morphology_evidence", "size_evidence", "reference_assessment", "research_interest"],
+      "properties": {
+        "morphology": {"enum": ["ELONGATED_CANDIDATE", "ROUND_OR_OTHER", "UNCLEAR", "OUT_OF_SCOPE"]},
+        "size_confirmation": {"enum": ["YES", "NO", "UNKNOWN"]},
+        "morphology_evidence": {"type": "string", "maxLength": 12000},
+        "size_evidence": {
+          "anyOf": [{"type": "null"}, {
+            "type": "object", "additionalProperties": false,
+            "required": ["artifact_sha256", "kind", "target_link"],
+            "properties": {
+              "artifact_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "kind": {"enum": ["MEASURED_REFERENCE", "GROWER_RECORD", "SOURCE_DOCUMENT"]},
+              "target_link": {"type": "string", "minLength": 1, "maxLength": 12000}
+            }
+          }]
+        },
+        "reference_assessment": {"enum": ["YES", "NO", "UNKNOWN"]},
+        "research_interest": {"enum": ["YES", "NO", "UNKNOWN"]}
+      }
+    },
+    "review_status": {"enum": ["REVIEWED", "NEEDS_RECHECK"]},
+    "notes": {"type": "string", "minLength": 1, "maxLength": 12000},
+    "evidence": {"type": "string", "minLength": 1, "maxLength": 12000},
+    "manual_inspection": {"const": true},
+    "single_fruit_confirmed": {"type": "boolean"},
+    "supersedes": {"type": ["null", "string"]},
+    "training_authorized": {"const": false}, "coverage_approval": {"const": false},
+    "PROTOCOL_PENDING": {"const": true}, "READY_FOR_CUT": {"const": false}
+  }
+}

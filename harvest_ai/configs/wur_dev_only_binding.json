@@ -1,0 +1,34 @@
+{
+  "schema": "wur_dev_only_binding_v1",
+  "purpose": "Technical integrity binding only; no reviewer approval or scene independence asserted",
+  "dataset_root": "D:\\laboro_tomato_little\\harvest_ai\\datasets\\normalized\\wur_structural",
+  "files": {
+    "manifest.json": "7934c1941f0d0bb04f0f7960f1bf9db668567dcbbb168189387ecaf5f683f87f",
+    "splits.json": "cf71c95c8af599b6a505e169ddcf9df545961f53e4bf22caa40e36cdb2614b09",
+    "duplicates.json": "5b9ccbfe5d44f84d6f6dcab276e3c9007ebb5bcfa725c74c291e899a387ce431",
+    "quarantine.json": "52638fb97c2e0556a9a5ce1a9fe570ec787c211bbd09fe2e3422412ab09d0d2d",
+    "bbox_repairs.json": "bd2c8c1db6045b15968d87e31e2591e19f0dbc2329f7320ebc245bc12eac9691",
+    "detect/data.yaml": "510cbac773d2a3c2b51c83841662325b779ebc3d97ff749b2d4a6be1fcb4d481",
+    "peduncle_pose/data.yaml": "c244c83073be1a3165ee7cfe2e282089842ee45d424be83b4a9d96493a0b5dba",
+    "petiole_pose/data.yaml": "2663c7d731274a160547b617b18e72ec52d726d03e76a0e31dc7207e5f868e03"
+  },
+  "expected_samples": {
+    "detect": 755,
+    "peduncle_pose": 635,
+    "petiole_pose": 1205
+  },
+  "pretrained": {
+    "detect": {
+      "path": "D:\\laboro_tomato_little\\yolo11n.pt",
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+    },
+    "peduncle_pose": {
+      "path": "D:\\laboro_tomato_little\\harvest_ai\\models\\pretrained\\yolo11n-pose.pt",
+      "sha256": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0"
+    },
+    "petiole_pose": {
+      "path": "D:\\laboro_tomato_little\\harvest_ai\\models\\pretrained\\yolo11n-pose.pt",
+      "sha256": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0"
+    }
+  }
+}

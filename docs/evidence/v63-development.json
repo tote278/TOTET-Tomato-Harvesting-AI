@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-11",
+  "study": "OPERATOR_REVIEWED_DEVELOPMENT_ONLY",
+  "algorithm_sha256": "6118249c620db0d6fa11880d36d2e55f022dbd603364eccfe7ffff7205b5e240",
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "reviewed_mask_summary": {
+    "full_v62": {
+      "CORRECT": 9,
+      "REFUSED": 11
+    },
+    "full_v63": {
+      "CORRECT": 10,
+      "REFUSED": 10
+    },
+    "fixed_roi_v62": {
+      "CORRECT": 7,
+      "REFUSED": 13
+    },
+    "fixed_roi_v63": {
+      "CORRECT": 8,
+      "REFUSED": 12
+    }
+  },
+  "metrics": {
+    "a_roi": {
+      "outcomes": {
+        "REFUSED": 20
+      },
+      "clipped": 9,
+      "roi_clipped": 9,
+      "roi_evaluated": 20,
+      "expansions": 0,
+      "fallback_runs": 0,
+      "budget_exceeded": 0,
+      "mean_best_iou": 0.16409772976383702,
+      "mean_selected_iou": 0.0,
+      "mean_skeleton_coverage_2px": 0.0,
+      "mean_proposal_skeleton_coverage_2px": 0.1484417534060466,
+      "p50_ms": 24.52324999967459,
+      "p95_ms": 160.39377999941283,
+      "peak_allocated_mib": 122.052734375,
+      "peak_reserved_mib": 200.0
+    },
+    "a_full": {
+      "outcomes": {
+        "REFUSED": 20
+      },
+      "clipped": 0,
+      "roi_clipped": 0,
+      "roi_evaluated": 0,
+      "expansions": 0,
+      "fallback_runs": 0,
+      "budget_exceeded": 0,
+      "mean_best_iou": 0.1025149506201813,
+      "mean_selected_iou": 0.0,
+      "mean_skeleton_coverage_2px": 0.0,
+      "mean_proposal_skeleton_coverage_2px": 0.09623592780404072,
+      "p50_ms": 20.92510000011316,
+      "p95_ms": 67.77235999975349,
+      "peak_allocated_mib": 100.51513671875,
+      "peak_reserved_mib": 200.0
+    },
+    "adaptive_roi": {
+      "outcomes": {
+        "REFUSED": 20
+      },
+      "clipped": 6,
+      "roi_clipped": 6,
+      "roi_evaluated": 20,
+      "expansions": 15,
+      "fallback_runs": 0,
+      "budget_exceeded": 0,
+      "mean_best_iou": 0.09111132536346017,
+      "mean_selected_iou": 0.0,
+      "mean_skeleton_coverage_2px": 0.0,
+      "mean_proposal_skeleton_coverage_2px": 0.09382342214425594,
+      "p50_ms": 36.04829999949288,
+      "p95_ms": 127.13731499975445,
+      "peak_allocated_mib": 135.87744140625,
+      "peak_reserved_mib": 200.0
+    },
+    "adaptive_full": {
+      "outcomes": {
+        "REFUSED": 20
+      },
+      "clipped": 6,
+      "roi_clipped": 6,
+      "roi_evaluated": 20,
+      "expansions": 15,
+      "fallback_runs": 18,
+      "budget_exceeded": 0,
+      "mean_best_iou": 0.09111132536346017,
+      "mean_selected_iou": 0.0,
+      "mean_skeleton_coverage_2px": 0.0,
+      "mean_proposal_skeleton_coverage_2px": 0.09382342214425594,
+      "p50_ms": 51.918900000146095,
+      "p95_ms": 246.87407000055828,
+      "peak_allocated_mib": 136.1767578125,
+      "peak_reserved_mib": 200.0
+    }
+  },
+  "reference_limit": "Reviewed links are development references. Anchor box is simulated from reviewed fruit.",
+  "PROTOCOL_PENDING": true,
+  "READY_FOR_CUT": false,
+  "execution_authorized": false
+}

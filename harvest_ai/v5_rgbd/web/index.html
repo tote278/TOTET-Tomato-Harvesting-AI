@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ZED 2 · RGB-D cà chua bi</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+  <script src="/measurement.js" defer></script>
+  <script src="/harvest.js" defer></script>
+  <script src="/v62-live.js" defer></script>
+  <script src="/adaptive-overlay.js" defer></script>
+  <script src="/camera-control.js" defer></script>
+  <script src="/depth-settings.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="mark" aria-hidden="true"><i></i><i></i></div>
+    <div><h1>ZED 2 <span>RGB-D</span></h1><p>Quan sát cà chua bi · Laptop</p></div>
+    <output id="status" class="status" aria-live="polite">Đang khởi tạo</output>
+  </header>
+  <main>
+    <section class="camera-control" id="camera-control" hidden aria-label="Điều khiển ZED 2">
+      <div class="camera-actions">
+        <button type="button" data-camera-action="connect">Kết nối camera</button>
+        <button type="button" data-camera-action="stop">Dừng và nhả camera</button>
+        <button type="button" data-camera-action="reconnect">Kết nối lại</button>
+        <button type="button" data-camera-action="check">Kiểm tra xung đột</button>
+        <button type="button" data-camera-action="shutdown">Tắt hệ thống</button>
+        <label for="pipeline-mode">Xử lý</label>
+        <select id="pipeline-mode" disabled>
+          <option value="serial">Tuần tự</option>
+          <option value="latest">Ưu tiên frame mới · thử nghiệm</option>
+        </select>
+      </div>
+      <p id="camera-control-state" class="muted"></p>
+      <p id="camera-control-times" class="muted"></p>
+      <output id="camera-control-result" class="muted" aria-live="polite"></output>
+    </section>
+    <details class="camera-control" id="depth-settings-panel" hidden>
+      <summary>Cài đặt Depth</summary>
+      <form id="depth-settings-form">
+        <fieldset>
+          <legend>Áp dụng khi mở camera</legend>
+          <div class="depth-controls">
+            <label>Depth mode <select name="mode">
+              <option>NEURAL_LIGHT</option><option>NEURAL</option><option>NEURAL_PLUS</option><option>NEURAL_MAX</option>
+            </select></label>
+            <label>Precision <select name="precision"><option>FP16</option><option>INT8</option></select></label>
+            <label>Depth Min (m) <input type="number" name="minimum_m" step="any" min="0" required></label>
+            <label>Depth Max (m) <input type="number" name="maximum_m" step="any" min="0" required></label>
+            <label>Stabilization (%) <input type="number" name="stabilization" min="0" max="100" step="1" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Áp dụng ở frame kế tiếp</legend>
+          <div class="depth-controls">
+            <label>Confidence (%) <input type="number" name="confidence" min="0" max="100" step="1" required></label>
+            <label>Texture confidence (%) <input type="number" name="texture_confidence" min="0" max="100" step="1" required></label>
+            <label class="depth-check"><input type="checkbox" name="remove_saturated"> Loại vùng cháy sáng</label>
+          </div>
+        </fieldset>
+        <div class="camera-actions depth-actions">
+          <button id="depth-near" type="button">Near Range · thử nghiệm</button>
+          <button id="depth-reset" type="button">Khôi phục mặc định</button>
+          <button id="depth-apply" type="submit" disabled>Áp dụng</button>
+          <button id="depth-save" type="button" disabled>Lưu cấu hình</button>
+        </div>
+      </form>
+      <p id="depth-live-settings" class="muted"></p>
+      <p class="muted">Depth Min là giới hạn cấu hình SDK. Khoảng đo thực tế cần kiểm chứng bằng vật chuẩn.</p>
+      <output id="depth-settings-notice" class="muted" role="status"></output>
+    </details>
+    <section id="vitals" class="vitals" aria-label="Hiệu năng">
+      <div><span>FPS thu / xử lý / hiển thị</span><strong id="fps">—</strong><small id="camera-fps">FPS SDK —</small></div>
+      <div><span>Latency pipeline</span><strong id="latency">—</strong><small id="inference">Xử lý frame —</small></div>
+      <div><span>VRAM GPU</span><strong id="gpu">—</strong><small id="gpu-name">Đang lấy thông tin</small></div>
+      <div><span>RAM / CPU hệ thống</span><strong id="ram">—</strong><small id="errors">Lỗi thu frame —</small></div>
+    </section>
+    <div class="layout">
+      <section class="viewer" aria-label="Khung hình RGB-D">
+        <div class="toolbar">
+          <nav aria-label="Chế độ quan sát">
+            <button data-mode="rgb" aria-pressed="false">RGB gốc</button>
+            <button data-mode="yolo" aria-pressed="true">YOLO</button>
+            <button data-mode="harvest" aria-pressed="false" hidden>Thu hoạch</button>
+            <button data-mode="structure" aria-pressed="false" hidden>WUR cấu trúc</button>
+            <button data-mode="v62" aria-pressed="false" hidden>Active Vision V6.2</button>
+            <button data-mode="depth" aria-pressed="false">Depth</button>
+            <button data-mode="cloud" aria-pressed="false">Đám mây 3D</button>
+          </nav>
+          <button id="pause" aria-pressed="false" disabled>Tạm dừng</button>
+        </div>
+        <div id="stage">
+          <div id="scroll">
+            <canvas id="frame" tabindex="0" aria-label="Khung hình camera. Bấm vào ảnh để đo pixel." hidden></canvas>
+          </div>
+          <div id="placeholder" class="placeholder"><span class="reticle" aria-hidden="true"></span><p>Đang chờ ZED 2</p><small>SDK có thể cần tối ưu depth ở lần mở đầu.</small></div>
+          <div id="legend" hidden>
+            <div class="scale"></div><div class="scale-values"><span id="near">—</span><span id="far">—</span></div>
+          </div>
+          <div id="cloud-guide" hidden>Kéo để xoay · Cuộn để zoom · X phải, Y xuống, Z tiến</div>
+        </div>
+        <div class="toolbar view-footer">
+          <div class="zoom"><button id="zoom-out" aria-label="Thu nhỏ">−</button><button id="fit" aria-label="Vừa khung">Vừa khung</button><button id="zoom-in" aria-label="Phóng to">+</button></div>
+          <span><span id="frame-label">Chưa có frame</span><span id="frame-age" class="muted"></span></span>
+          <div class="actions"><button id="full">Toàn màn hình</button><button id="snapshot" disabled>Ảnh chụp</button></div>
+        </div>
+      </section>
+      <aside class="inspector" aria-label="Chi tiết frame">
+        <section>
+          <div class="section-heading"><h2>Quả phát hiện</h2><span id="count">—</span></div>
+          <div id="detections"><p class="muted">Chưa có dữ liệu</p></div>
+          <p id="identity" class="muted" hidden>Chọn theo frame. Danh tính qua góc nhìn chưa xác minh.</p>
+        </section>
+        <section>
+          <h2>Toạ độ quan sát</h2>
+          <p id="detail-kind" class="muted">Chọn một quả hoặc bấm trên ảnh để đo pixel.</p>
+          <dl id="detail" hidden></dl>
+          <p class="muted axes">Hệ camera trái · mm · X phải, Y xuống, Z tiến</p>
+        </section>
+        <section id="v62-panel" hidden>
+          <h2>Active Vision từng quả</h2>
+          <button type="button" id="v62-toggle">Bật nghiên cứu stereo</button>
+          <p id="v62-status" role="status"></p>
+          <p id="v62-stream-timing" class="muted"></p>
+          <label>Cảnh <select id="v62-scene">
+            <option value="SCREEN_RGB_TEST">Ảnh trên màn hình</option>
+            <option value="REAL_FRUIT_OPERATOR_DECLARED">Quả thật</option>
+            <option value="CALIBRATION_OBJECT">Vật chuẩn</option>
+          </select></label>
+          <label>Model <select id="v62-mode">
+            <option value="a_roi">A ROI</option>
+            <option value="a_full">A Full-frame</option>
+            <option value="compare_a">Đối chiếu hai model A</option>
+            <option value="adaptive_roi">V6.3 · Adaptive ROI</option>
+            <option value="adaptive_full">V6.3 · Adaptive ROI + A Full theo yêu cầu</option>
+            <option value="b_full">B Full-frame</option>
+            <option value="b_roi">B ROI</option>
+          </select></label>
+          <div class="actions">
+            <button type="button" id="v62-freeze">Giữ frame này</button>
+            <button type="button" id="v62-context">Lưu frame bối cảnh</button>
+          </div>
+          <label>Quả chín Laboro trong frame <select id="v62-fruit"></select></label>
+          <label>Vị trí trong pilot 28 ảnh <select id="v62-slot"><option value="">Ngoài pilot</option></select></label>
+          <div class="actions">
+            <button type="button" id="v62-preview">Xem mask và skeleton</button>
+            <button type="button" id="v62-lock">Khóa quả và lưu góc đầu</button>
+          </div>
+          <p id="v62-model-summary"></p>
+          <label>Lớp phủ <select id="v62-overlay"></select></label>
+          <label><input type="checkbox" id="v62-wur"> Hiện cấu trúc WUR cùng frame</label>
+          <canvas id="v62-crop" width="328" height="155" aria-label="Crop số từ ROI gốc" hidden></canvas>
+          <canvas id="v62-cloud" width="328" height="145" aria-label="Chiếu X–Z đám mây cục bộ"></canvas>
+          <div id="v62-episode" hidden>
+            <p id="v62-target"></p>
+            <div class="actions">
+              <button type="button" id="v62-request">Yêu cầu góc kế tiếp</button>
+              <button type="button" id="v62-release">Nhả khóa</button>
+            </div>
+            <label>Loại quan sát <select id="v62-view">
+              <option value="NATIVE_NEW_VIEW">Frame gốc từ góc mới do tôi di chuyển camera</option>
+              <option value="DIGITAL_ROI">Chỉ zoom hoặc crop số</option>
+            </select></label>
+            <label>Đối chiếu danh tính <select id="v62-identity">
+              <option value="UNKNOWN">Chưa rõ hoặc mất quả</option>
+              <option value="REVIEWED_SAME_FRUIT">Cùng quả</option>
+              <option value="DIFFERENT">Quả khác</option>
+            </select></label>
+            <label><input type="checkbox" id="v62-ripe"> Đã kiểm tra lại độ chín</label>
+            <label>Người xác nhận <input id="v62-reviewer" maxlength="120"></label>
+            <label>Dấu hiệu nhận diện <textarea id="v62-note" maxlength="800" rows="2"></textarea></label>
+            <div class="actions">
+              <button type="button" id="v62-observe">Ghi nhận và lưu góc quan sát</button>
+              <button type="button" id="v62-save">Lưu tổng kết episode</button>
+            </div>
+            <ol id="v62-history"></ol>
+          </div>
+          <p id="v62-directory" class="muted"></p>
+        </section>
+        <section id="harvest-panel" hidden>
+          <div class="section-heading"><h2>Ưu tiên quan sát</h2><span>PROVISIONAL</span></div>
+          <div id="harvest-queue" aria-label="Danh sách quả"></div>
+          <p id="harvest-target" class="muted"></p>
+          <p id="harvest-detail" class="muted"></p>
+          <p id="harvest-timing" class="muted"></p>
+          <button id="harvest-lock" type="button">Khóa quả đang chọn</button>
+          <details id="harvest-close">
+            <summary>Quan sát gần và review</summary>
+            <div class="harvest-actions">
+              <label><input type="checkbox" id="harvest-same"> Tôi nhận ra cùng quả đã khóa</label>
+              <label><input type="checkbox" id="harvest-ripe"> Đã kiểm tra lại quả chín</label>
+              <label for="harvest-note">Dấu hiệu nhận diện / ghi chú</label>
+              <textarea id="harvest-note" rows="2" maxlength="400"></textarea>
+              <button id="harvest-confirm" type="button">Xác nhận frame nhìn gần</button>
+              <button id="harvest-stop" type="button">Dừng khóa</button>
+              <label for="harvest-branch">Nhánh trong frame</label>
+              <select id="harvest-branch"></select>
+              <label for="harvest-association">Quan sát quả–cuống</label>
+              <select id="harvest-association">
+                <option value="UNKNOWN">Chưa rõ</option>
+                <option value="OBSERVED_CONTINUOUS">Thấy đường liên tục</option>
+                <option value="NOT_VISIBLE">Bị che hoặc khuất</option>
+                <option value="AMBIGUOUS">Có nhiều cách ghép</option>
+              </select>
+              <button id="harvest-mark" type="button">Đánh dấu pixel nghiên cứu</button>
+              <button id="harvest-export" type="button">Lưu RGB-D và review</button>
+              <label><input type="checkbox" id="harvest-removed"> Tôi đã lấy quả đã khóa bằng tay</label>
+              <button id="harvest-refresh" type="button">Xác nhận và cập nhật cảnh</button>
+            </div>
+          </details>
+          <output id="harvest-note-output" class="muted" aria-live="polite"></output>
+        </section>
+        <section>
+          <details id="measurement-panel">
+            <summary>Đo vật chuẩn / quả đứng yên</summary>
+            <form id="measurement-form">
+              <label for="measure-mode">Vùng đo</label>
+              <select id="measure-mode">
+                <option value="pixel">Pixel vật chuẩn</option>
+                <option value="roi">ROI vật chuẩn</option>
+                <option value="fruit">Quả đang chọn</option>
+              </select>
+              <button type="button" id="measure-pick">Chọn trên ảnh</button>
+              <p id="measure-selection" class="muted">Chưa chọn vùng đo.</p>
+              <div id="measure-reference">
+                <label for="reference-z">Z đo bằng thước (mm)</label>
+                <input id="reference-z" type="number" min="1" step="any" inputmode="decimal">
+                <label for="reference-u">Độ không đảm bảo (mm)</label>
+                <input id="reference-u" type="number" min="0.001" step="any" inputmode="decimal">
+              </div>
+              <label for="measure-frames">Số frame</label>
+              <input id="measure-frames" type="number" min="2" max="120" value="30" required>
+              <label class="stationary"><input id="measure-stationary" type="checkbox" required> Camera và mục tiêu đứng yên</label>
+              <button id="measure-start" type="submit" disabled>Thu chuỗi frame</button>
+              <output id="measure-status" class="muted" aria-live="polite"></output>
+            </form>
+            <dl id="measure-stats" hidden></dl>
+            <canvas id="measure-chart" width="480" height="170" aria-label="Biểu đồ Z theo thời gian" hidden></canvas>
+            <div id="measure-export" hidden>
+              <button type="button" id="measure-save">Xuất CSV, JSON và mẫu</button>
+              <output id="measure-folder" class="muted" aria-live="polite"></output>
+            </div>
+          </details>
+        </section>
+        <section class="save">
+          <h2>Lưu mẫu nghiên cứu</h2>
+          <label><input id="with-cloud" type="checkbox"> Kèm XYZ gốc</label>
+          <button id="save" disabled>Lưu mẫu RGB-D</button>
+          <output id="notice" aria-live="polite"></output>
+        </section>
+      </aside>
+    </div>
+    <footer><span id="camera-info">ZED 2 · ảnh trái rectified</span><span id="usb-info">USB · Đang kiểm tra</span><span>Chỉ quan sát · Quy trình đang chờ xác minh</span></footer>
+  </main>
+</body>
+</html>

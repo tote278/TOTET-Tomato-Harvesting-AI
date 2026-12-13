@@ -1,0 +1,15 @@
+{
+  "status": "NOT_READY",
+  "dataset_id": "human-curated-id",
+  "class_names": [
+    "ripe_grape_tomato",
+    "partially_ripe_grape_tomato",
+    "unripe_grape_tomato"
+  ],
+  "source_labels_audited": false,
+  "annotation_review_complete": false,
+  "split_leakage_checked": false,
+  "reviewer": "",
+  "reviewed_utc": "",
+  "evidence": []
+}

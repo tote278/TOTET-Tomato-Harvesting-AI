@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TOTET Canonical Image Annotation",
+  "type": "object",
+  "required": ["schema_version", "source", "image", "fruits", "structures", "associations", "cut_candidates"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "source": {"type": "object", "required": ["dataset_id", "version", "image_id", "image_path", "source_split"]},
+    "image": {"type": "object", "required": ["width", "height", "sha256", "annotation_coverage"]},
+    "fruits": {"type": "array", "items": {"type": "object", "required": ["fruit_id", "bbox_xywh_px", "shape", "ripeness", "occlusion"]}},
+    "structures": {"type": "array", "items": {"type": "object", "required": ["part_id", "part_type", "source_category", "keypoints"]}},
+    "associations": {"type": "array", "items": {"type": "object", "required": ["fruit_id", "status"]}},
+    "cut_candidates": {"type": "array", "items": {"type": "object", "required": ["fruit_id", "pedicel_id", "x_px", "y_px", "reviewer", "geometry_basis", "evidence"]}}
+  }
+}

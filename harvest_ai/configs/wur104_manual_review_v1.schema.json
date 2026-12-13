@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:totet:wur104:manual-observation:event:v1",
+  "title": "WUR104 scoped visual observation event v1",
+  "description": "Only explicit human visual observations. Backend additionally verifies exact queue/case/source/model/protocol/target bindings and append-only supersession history.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "event_id", "reviewer", "reviewed_utc", "case_id", "case_sha256", "image_id", "annotation_id", "scope", "target", "binding", "decision", "review_status", "notes", "evidence", "manual_inspection", "observed_points", "supersedes", "annotation_correctness", "anatomical_correctness", "scene_independence", "coverage_approval", "READY_FOR_CUT"],
+  "properties": {
+    "schema": {"const": "wur104_manual_observation_event_v1"},
+    "event_id": {"type": "string", "format": "uuid"},
+    "reviewer": {"type": "string", "minLength": 1, "maxLength": 160},
+    "reviewed_utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "case_id": {"type": "string", "minLength": 1},
+    "case_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "image_id": {"type": "integer"},
+    "annotation_id": {"type": ["integer", "null"]},
+    "scope": {"enum": ["BBOX", "ANNOTATION", "IMAGE", "SCENE_MEMBERSHIP"]},
+    "target": {"type": "object", "required": ["kind", "image_id", "target_id", "label"], "properties": {"kind": {"enum": ["PUBLISHED_GT", "PREDICTION", "IMAGE", "SCENE_MEMBERSHIP"]}, "image_id": {"type": "integer"}, "target_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "label": {"type": "string"}}, "description": "Exact immutable target object supplied by context API; backend rejects any extra or altered field."},
+    "binding": {"type": "object", "additionalProperties": false, "required": ["queue_sha256", "provenance_sha256", "source_coco_sha256", "original_protocol_sha256", "paired_protocol_sha256", "case_provenance", "synthetic_fixture"], "properties": {"queue_sha256": {"type": "string"}, "provenance_sha256": {"type": "string"}, "source_coco_sha256": {"type": "string"}, "original_protocol_sha256": {"type": "string"}, "paired_protocol_sha256": {"type": "string"}, "case_provenance": {"type": "object"}, "synthetic_fixture": {"type": "boolean"}}},
+    "decision": {"type": "object", "additionalProperties": false, "required": ["visibility", "bbox_fit", "scene_membership"], "properties": {
+      "visibility": {"enum": ["VISIBLE", "NOT_VISIBLE", "UNKNOWN", "UNCLEAR", null]},
+      "bbox_fit": {"enum": ["FITS_IMAGE", "DOES_NOT_FIT_IMAGE", "AMBIGUOUS", "UNKNOWN", "UNCLEAR", null]},
+      "scene_membership": {"enum": ["SAME_SCENE_SUSPECTED", "DIFFERENT_SCENE_SUSPECTED", "UNKNOWN", "UNCLEAR", null]}
+    }},
+    "review_status": {"enum": ["REVIEWED", "NEEDS_RECHECK"]},
+    "notes": {"type": "string", "minLength": 1, "maxLength": 12000},
+    "evidence": {"type": "string", "minLength": 1, "maxLength": 12000},
+    "manual_inspection": {"const": true},
+    "observed_points": {"type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": {"enum": ["A", "B"]}},
+    "supersedes": {"type": ["string", "null"], "format": "uuid"},
+    "annotation_correctness": {"const": "UNKNOWN"},
+    "anatomical_correctness": {"const": "UNKNOWN"},
+    "scene_independence": {"const": "UNKNOWN"},
+    "coverage_approval": {"const": false},
+    "READY_FOR_CUT": {"const": false}
+  },
+  "allOf": [
+    {"if": {"properties": {"scope": {"const": "SCENE_MEMBERSHIP"}}}, "then": {"properties": {"decision": {"properties": {"visibility": {"const": null}, "bbox_fit": {"const": null}, "scene_membership": {"type": "string"}}}}}, "else": {"properties": {"decision": {"properties": {"visibility": {"type": "string"}, "scene_membership": {"const": null}}}}}},
+    {"if": {"properties": {"scope": {"enum": ["BBOX", "ANNOTATION"]}}}, "then": {"properties": {"decision": {"properties": {"bbox_fit": {"type": "string"}}}}}, "else": {"properties": {"decision": {"properties": {"bbox_fit": {"const": null}}}}}}
+  ]
+}

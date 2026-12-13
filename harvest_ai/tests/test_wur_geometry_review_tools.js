@@ -1,0 +1,38 @@
+const assert=require('node:assert/strict');
+const tools=require('../scripts/wur_geometry_review_tools.js');
+const manifest={schema:'wur_geometry_focus_manifest_v1',bundle_fingerprint:'bundle',dataset_manifest_sha256:'dataset',source_coco_sha256:'source',priority_case_ids:['case1'],cases:[]};
+const c={case_id:'case1',case_sha256:'hash',source_image_id:457,source_annotation_id:21651,task:'peduncle_pose',
+ keypoint_names:['Mtop','JP','Mdown','Pd_end','edge','Pd'],default_keypoint:'Pd_end',gt_annotation:{id:21651,keypoints:[10,10,2,20,20,2,30,30,2,40,40,2,50,50,2,60,60,0]},neighbors:[{id:2}],gt_roi:{},
+ predicted_region:null,oracle_region:{selected_index:0,candidates:[{keypoints:Array.from({length:6},(_,i)=>({xy_source_px:[10*(i+1)+3,10*(i+1)+4],confidence:.8}))}]}};
+manifest.cases=[c];
+let resolved=tools.resolve(manifest,'?priority=1&image_id=457&annotation_id=21651&task=peduncle_pose&keypoint=Pd_end');
+assert.equal(resolved.selected.case_id,'case1');assert.equal(resolved.keypoint,'Pd_end');
+assert.throws(()=>tools.resolve(manifest,'?case=case1&annotation_id=999'),/differs/);
+assert.throws(()=>tools.resolve(manifest,'?keypoint=invalid'),/Unknown keypoint/);
+assert.deepEqual(tools.annotations(c,false).map(x=>x.id),[21651]);assert.equal(tools.annotations(c,true).length,2);
+assert.equal(tools.pointInfo(c,'Pd_end','oracle').error_px,5);
+assert.equal(tools.pointInfo(c,'Pd','oracle').error_px,null,'v0 is not a zero-error correct point');
+assert.equal(tools.pointInfo(c,'Pd_end','e2e').prediction,null,'missing predicted ROI is not replaced by GT');
+const view=tools.fit([100,50,200,150],400,400),x=185,y=230,world=[(x-view.tx)/view.scale,(y-view.ty)/view.scale];
+const zoom=tools.zoomAt(view,2,x,y);assert.equal((x-zoom.tx)/zoom.scale,world[0]);assert.equal((y-zoom.ty)/zoom.scale,world[1]);
+assert.equal(tools.pan(view,12,-8).tx,view.tx+12);
+const options={verdict:'GT_CORRECT',reviewer:'Synthetic test only',notes:'Unit fixture, not real review',evidence:'Fixture source and GT ROI inspected',attested:true,observed_views:['source','gt_roi'],viewports:{},review_id:'00000000-0000-4000-8000-000000000001',reviewed_utc:'2026-10-31T12:00:00Z'};
+const decision=tools.makeDecision(c,'Pd_end','oracle',options,manifest);assert.equal(decision.coverage_complete,false);assert.equal(decision.sample_review_status,'UNCHANGED');assert.equal(decision.READY_FOR_CUT,false);
+assert.throws(()=>tools.makeDecision(c,'Pd_end','oracle',{...options,attested:false},manifest),/attest/);
+assert.throws(()=>tools.makeDecision(c,'Pd_end','oracle',{...options,evidence:''},manifest),/evidence/);
+const file=tools.envelope([decision],manifest,'00000000-0000-4000-8000-000000000002','2026-10-31T12:01:00Z');
+assert.equal(tools.merge([],file,manifest).length,1);assert.equal(tools.merge([decision],file,manifest).length,1);
+const bad=JSON.parse(JSON.stringify(file));bad.decisions[0].coordinate_snapshot.gt=[0,0];assert.throws(()=>tools.merge([],bad,manifest),/snapshot/);
+const coverage=JSON.parse(JSON.stringify(file));coverage.decisions[0].coverage_complete=true;assert.throws(()=>tools.merge([],coverage,manifest),/coverage/);
+const wrongBundle={...file,bundle_fingerprint:'wrong'};assert.throws(()=>tools.merge([],wrongBundle,manifest),/provenance/);
+const changed=JSON.parse(JSON.stringify(file));changed.decisions[0].notes='Changed existing ID';assert.throws(()=>tools.merge([decision],changed,manifest),/conflict/);
+const original=JSON.stringify(c);tools.makeDecision(c,'annotation','oracle',options,manifest);assert.equal(JSON.stringify(c),original);
+assert.deepEqual(tools.leadingIdentity('image725 / ann21919. Fixture'),{image_id:725,annotation_id:21919});
+assert.throws(()=>tools.makeDecision(c,'Pd_end','oracle',{...options,evidence:'image725 / ann21919. Wrong target'},manifest),/Evidence target identity mismatch/);
+assert.throws(()=>tools.makeDecision(c,'Pd_end','oracle',{...options,notes:'image725. Wrong notes target'},manifest),/identity mismatch/);
+assert.throws(()=>tools.assertEvidenceIdentity(c,'notes','ann21919. Wrong annotation'),/identity mismatch/);
+assert.doesNotThrow(()=>tools.assertEvidenceIdentity(c,'notes','image457 / ann21651. Compare with image725 / ann21919.'));
+assert.doesNotThrow(()=>tools.assertEvidenceIdentity(c,'No explicit identity; no semantics inferred','Physical feature described here.'));
+const historical=JSON.parse(JSON.stringify(file));historical.decisions[0].evidence='image725 / ann21919. Historical inconsistency retained';
+assert.equal(tools.merge([],historical,manifest).length,1,'history remains importable and is not silently rewritten by a new-save guard');
+console.log('PASS: focused deep links, identity guards, instance filter, v0/missing ROI, zoom/pan invariance, versioned import/export, no approval escalation');

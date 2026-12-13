@@ -1,0 +1,9 @@
+{
+  "status": "UNKNOWN",
+  "scene_independence": "UNKNOWN",
+  "reviewer": "",
+  "reviewed_utc": "",
+  "cross_group_independence_evidence": [],
+  "group_evidence": {},
+  "instructions": "Use group IDs from splits.json; each group entry needs status VERIFIED and evidence explaining source plant/session membership. Supply independent scene evidence across groups before readiness. Filename or pHash grouping alone is insufficient."
+}

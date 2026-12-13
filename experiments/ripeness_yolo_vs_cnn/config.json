@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "classes": ["fully_ripe", "partially_ripe", "green"],
+  "source_classes": ["l_fully_ripened", "l_half_ripened", "l_green"],
+  "dataset": "datasets/cherry_tomato",
+  "source": "laboro_little",
+  "yolo_weights": "runs/detect/cherry_yolo11n/weights/best.pt",
+  "yolo": {"imgsz": 640, "conf": 0.25, "iou": 0.7, "max_det": 300, "agnostic_nms": false, "augment": false, "half": false, "rect": true},
+  "cnn": {"size": 96, "channels": [24, 48, 96], "batch": 128, "epochs": 50, "patience": 8, "lr": 0.001, "weight_decay": 0.0001, "class_weight": "inverse_frequency_train_only", "selection": "maximum_validation_macro_f1_earliest_tie", "augmentation": "horizontal_flip_p0.5_only"},
+  "matching": "greedy_descending_iou_class_agnostic_ties_detection_then_gt",
+  "match_iou": 0.5,
+  "phash_hamming_threshold": 6,
+  "scene_independence": "UNKNOWN",
+  "benchmark_status": "EXPLORATORY_PRIOR_YOLO_TEST_TUNING_NOT_EXCLUDABLE",
+  "PROTOCOL_PENDING": true,
+  "READY_FOR_CUT": false,
+  "execution_authorized": false
+}

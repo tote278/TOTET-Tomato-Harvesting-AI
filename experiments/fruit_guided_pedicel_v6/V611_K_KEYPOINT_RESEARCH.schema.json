@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TOTET V6.1.1 K1–K4 research keypoints",
+  "description": "One fruit in EXIF-oriented native image pixels. A research record is independent of the P1–P3 Pose protocol.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "source_id", "image_id", "image_sha256", "original_sha256", "width", "height", "fruit_id", "points"],
+  "properties": {
+    "schema": {"const": "TOTET-V611-K-RESEARCH-2D-v1"},
+    "source_id": {"type": "string", "minLength": 1},
+    "image_id": {"type": "string", "minLength": 1},
+    "image_sha256": {"$ref": "#/$defs/sha256"},
+    "original_sha256": {"$ref": "#/$defs/sha256"},
+    "width": {"type": "integer", "minimum": 1},
+    "height": {"type": "integer", "minimum": 1},
+    "fruit_id": {"type": "string", "minLength": 1},
+    "calyx_id": {"type": ["string", "null"], "minLength": 1},
+    "pedicel_id": {"type": ["string", "null"], "minLength": 1},
+    "support_id": {"type": ["string", "null"], "minLength": 1},
+    "points": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["K1", "K2", "K3", "K4"],
+      "properties": {
+        "K1": {"$ref": "#/$defs/point", "description": "Fruit center."},
+        "K2": {"$ref": "#/$defs/point", "description": "Calyx center of the same fruit."},
+        "K3": {"$ref": "#/$defs/manual_point", "description": "Visible junction of the two portions of the same individual pedicel."},
+        "K4": {"$ref": "#/$defs/manual_point", "description": "Visible junction of this individual pedicel with its supporting structure."}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "xy": {
+      "type": "array",
+      "description": "Pixel position within 0 <= x < width and 0 <= y < height. Check dynamic bounds against the image during annotation import.",
+      "items": {"type": "number", "minimum": 0},
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["xy", "state", "evidence"],
+      "properties": {
+        "xy": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/xy"}]},
+        "state": {"enum": ["UNREVIEWED", "AUTO_PROPOSED", "HUMAN_VERIFIED", "UNKNOWN", "REJECTED"]},
+        "evidence": {"type": "string"},
+        "reviewer": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"state": {"enum": ["AUTO_PROPOSED", "HUMAN_VERIFIED"]}}},
+          "then": {"properties": {"xy": {"$ref": "#/$defs/xy"}, "evidence": {"minLength": 1}}},
+          "else": {"properties": {"xy": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"state": {"const": "HUMAN_VERIFIED"}}},
+          "then": {"required": ["reviewer"]}
+        }
+      ]
+    },
+    "manual_point": {
+      "allOf": [
+        {"$ref": "#/$defs/point"},
+        {"properties": {"state": {"enum": ["UNREVIEWED", "HUMAN_VERIFIED", "UNKNOWN", "REJECTED"]}}}
+      ]
+    }
+  }
+}

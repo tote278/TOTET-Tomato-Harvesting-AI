@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOTET V4 — Fruit-first offline</title>
+<style>
+body{font:16px system-ui;margin:18px;background:#111b25;color:#eef3f5}button,input,select,textarea{font:inherit;margin:4px;padding:6px}button{cursor:pointer}input,select,textarea{max-width:95%}textarea{width:95%;min-height:55px}main{display:grid;grid-template-columns:minmax(440px,1.3fr) minmax(360px,1fr);gap:20px}canvas{background:#070b10;width:100%;touch-action:none;border:1px solid #64788a}label{display:block;margin:6px 0}fieldset{border:1px solid #64788a;margin:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}#status{padding:10px;border:1px solid #9cb5c4;white-space:pre-wrap}#banner{color:#ffdc94}button:disabled{opacity:.5}@media(max-width:900px){main{display:block}}
+</style>
+<h1>V4 — Quan sát một quả và cuống riêng</h1>
+<p id="banner">Offline · PROTOCOL_PENDING · GT UNVERIFIED · execution_authorized=false · READY_FOR_CUT=false</p>
+<p>WUR Peduncle = cuống chùm; Petiole = cuống lá. Prediction, quan sát thủ công và GT là các mức khác nhau.</p>
+<div id="status" role="status" aria-live="polite">Loading…</div>
+<main><section>
+<label>Filter <select id="filter"><option value="ALL">Tất cả</option><option>PENDING_REVIEW</option><option>SCOPED_OBSERVATION_RECORDED</option><option>NEEDS_RECHECK</option></select></label>
+<button id="prev">Previous</button><select id="frame" aria-label="Frame"></select><button id="next">Next</button>
+<div><button id="fit">Fit</button><button id="zoom-in">Zoom +</button><button id="zoom-out">Zoom −</button>
+<label>Drawing mode <select id="mode"><option value="pan">Pan</option><option value="fruit">Một quả ROI</option><option value="attachment">Fruit attachment</option><option value="pedicel">Đoạn cuống nhìn thấy</option></select></label>
+<button id="segment">Kết thúc đoạn cuống</button><button id="clear">Xóa geometry bản nháp</button></div>
+<canvas id="canvas" width="900" height="650" aria-label="RGB gốc với geometry quan sát" tabindex="0"></canvas>
+<p id="image-status"></p><pre id="provenance"></pre>
+<h2>Prediction đã lưu — chưa xác nhận</h2><select id="prediction" aria-label="Cached prediction"><option value="">ROI thủ công</option></select><pre id="predictions"></pre>
+<h2>History chỉ đọc</h2><select id="history" aria-label="History"></select><button id="correction">Correction từ head</button><pre id="history-detail"></pre>
+<button id="export">Export JSON</button><label>Import đúng catalog <input id="import" type="file" accept="application/json"></label>
+<button id="replay">Replay episode offline</button><pre id="trace"></pre>
+</section><section>
+<label>Physical fruit ID do người dùng khai báo <input id="fruit-id" placeholder="P001-F01"></label>
+<button id="new-episode">Bắt đầu episode review mới</button><p id="episode"></p>
+<p>Khóa ID không chứng minh identity vật lý. Mất hoặc không chắc đúng quả → STOP. Form không chạy timeout capture; replay chạy riêng.</p>
+<form id="form">
+<label>Reviewer <input id="reviewer" required maxlength="160"></label>
+<label>Fruit bbox [x1,y1,x2,y2] — đúng một quả <input id="bbox" required></label>
+<label>Identity <select id="identity" required><option value="">Chọn…</option><option>SAME_TARGET</option><option>LOST</option><option>DIFFERENT_TARGET</option><option>UNKNOWN</option></select></label>
+<label>Previous committed view evidence <select id="previous"><option value="">View đầu — chưa có predecessor</option></select></label>
+<label>Identity evidence <textarea id="identity-evidence" required></textarea></label>
+<label>Maturity quan sát <select id="ripeness" required><option value="">Chọn…</option><option>FULLY_RIPE_OBSERVED</option><option>HALF_RIPE_OBSERVED</option><option>UNRIPE_OBSERVED</option><option>UNKNOWN</option></select></label>
+<label>Hình thái quan sát <select id="morphology" required><option value="">Chọn…</option><option>ELONGATED_OBSERVED</option><option>ROUND_OR_OTHER</option><option>UNKNOWN</option></select></label>
+<label>Evidence contour và maturity — không chỉ màu/ratio <textarea id="fruit-evidence" required></textarea></label>
+<fieldset><legend>Fruit attachment</legend>
+<label>Visibility <select id="attachment-status" required><option value="">Chọn…</option><option>VISIBLE</option><option>OCCLUDED</option><option>UNKNOWN</option></select></label>
+<label>Observed xy hoặc null <input id="attachment-xy" value="null" required></label>
+<label>Evidence <textarea id="attachment-evidence" required></textarea></label></fieldset>
+<fieldset><legend>Cuống của chính quả đã chọn</legend>
+<label>Pedicel entity ID hoặc để trống nếu UNKNOWN <input id="pedicel-id"></label>
+<label>Loại cấu trúc <select id="part-type" required><option value="">Chọn…</option><option>individual_pedicel</option><option>peduncle</option><option>petiole</option><option>unresolved</option></select></label>
+<label>Visibility <select id="pedicel-visibility" required><option value="">Chọn…</option><option>VISIBLE</option><option>PARTIAL</option><option>OCCLUDED</option><option>UNKNOWN</option></select></label>
+<label>Các đoạn nhìn thấy [[[x,y],[x,y]],…] — không nối qua lá <textarea id="segments" required>[]</textarea></label>
+<label>Evidence <textarea id="pedicel-evidence" required></textarea></label></fieldset>
+<label>Association <select id="association" required><option value="">Chọn…</option><option>OBSERVED_CONTINUOUS</option><option>UNKNOWN</option><option>AMBIGUOUS</option><option>NEIGHBOR_PEDICEL</option></select></label>
+<label>Association evidence <textarea id="association-evidence" required></textarea></label>
+<label>Tình huống khó (Ctrl để chọn nhiều) <select id="difficulties" multiple><option>Y_CROSSING</option><option>LEAF_OCCLUSION</option><option>NEIGHBOR_FRUIT</option><option>BLUR</option><option>OTHER</option></select></label>
+<label>Notes <textarea id="notes" required></textarea></label><label>Evidence tổng hợp <textarea id="evidence" required></textarea></label>
+<label>Review status <select id="review-status" required><option value="">Chọn…</option><option>REVIEWED</option><option>NEEDS_RECHECK</option></select></label>
+<label><input id="attest" type="checkbox" required> Tôi đã tự xem RGB của đúng quả; đây là quan sát, chưa phải GT.</label>
+<label><input id="single-fruit" type="checkbox" required> ROI chỉ định đúng một quả; không áp dụng verdict cho toàn ảnh.</label>
+<button id="save" type="submit">Save observation mới</button><button id="reset" type="button">Bản nháp mới trên frame này</button>
+</form><p id="progress"></p>
+</section></main><script src="/app.js"></script></html>

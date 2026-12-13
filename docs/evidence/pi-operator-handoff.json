@@ -1,0 +1,33 @@
+{
+  "source": "TOTET operator checkpoint handoff",
+  "source_date": "2026-12-10",
+  "raw_evidence_reverified": false,
+  "v5.3.3": {
+    "input": "camera_live",
+    "seconds": 301,
+    "full_rgbd_with_hailo_fps": 3.24
+  },
+  "v5.3.5": {
+    "input": "vga_replay",
+    "processing_fps": {"before": 3.18, "after": 8.82},
+    "depth_hz": {"before": 3.18, "after": 2.91},
+    "latency_ms": {"before_p50": 307, "before_p95": 355, "after_p50": 31.31, "after_p95": 302.52},
+    "roi_geometry_parity": {"verified": 81, "total": 81},
+    "rejected_stereo_strip_max_xyz_delta_m": 0.792,
+    "regression_pass": 31
+  },
+  "v5.3.6": {
+    "input": "replay_on_physical_pi_5_and_hailo_8l",
+    "seconds": 610.02,
+    "capture_fps": 14.99,
+    "laboro_fps": 7.41,
+    "stereo_roi_verify_hz": 2.47,
+    "latency_ms": {"loop_p50": 37.47, "loop_p95": 274.87, "verify_p50": 262.49, "verify_p95": 290.89},
+    "cpu_median_cores": 1.38,
+    "rss_mib": {"min": 225.79, "max": 227.50},
+    "pi_temperature_c": {"min": 52.35, "max": 59.50},
+    "hailo_temperature_c": {"min": 49.51, "max": 54.97},
+    "lcd_i2c": {"succeeded": 1632, "total": 1632, "restarts": 0},
+    "regression_pass": 26
+  }
+}

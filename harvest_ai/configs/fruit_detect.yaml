@@ -1,0 +1,10 @@
+# Use only with a manually audited dataset whose canonical class order is exact.
+# Relative paths resolve from this file. The trainer also requires a READY_FOR_TRAINING manifest.
+path: ../datasets/normalized/fruit_detect
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: ripe_grape_tomato
+  1: partially_ripe_grape_tomato
+  2: unripe_grape_tomato

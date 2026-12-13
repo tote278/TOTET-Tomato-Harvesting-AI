@@ -1,0 +1,369 @@
+{
+  "a_full": {
+    "label": "A Full-frame",
+    "annotation_mode": "SOURCE_ANNOTATED",
+    "variant": "full_frame",
+    "run": "v611-source-full_frame-r2",
+    "dataset": "dataset_v611_source_full_frame_r2",
+    "sha256": "e9f4cfa9e9c14122ae44a95472fb56204e1231b145782a63fab0127ef6c038ee",
+    "weights_sha256": {
+      "best.pt": "e9f4cfa9e9c14122ae44a95472fb56204e1231b145782a63fab0127ef6c038ee",
+      "last.pt": "b5e4c0b5e0af8bb032bceeb9488de79c644406bcd01144b0c50e04b865be372f"
+    },
+    "manifest_sha256": "fcae664db5cd12c51fe33d402b189dc2804447cd26cf1197713a4dc97a184e47",
+    "requested_settings": {
+      "imgsz": 640,
+      "batch": 4,
+      "epochs": 100,
+      "patience": 20,
+      "seed": 42,
+      "deterministic": true,
+      "amp": true,
+      "workers": 0,
+      "device": 0,
+      "val": true,
+      "save": true,
+      "plots": true,
+      "mosaic": 0.0,
+      "mixup": 0.0,
+      "copy_paste": 0.0,
+      "cutmix": 0.0,
+      "close_mosaic": 0,
+      "degrees": 0.0,
+      "translate": 0.0,
+      "scale": 0.0,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "fliplr": 0.0,
+      "flipud": 0.0,
+      "overlap_mask": false,
+      "mask_ratio": 2
+    },
+    "manifest_split_counts": {
+      "train": 81,
+      "val": 20,
+      "test": 26
+    },
+    "completion": {
+      "status": "PASS",
+      "weights": {
+        "best.pt": "e9f4cfa9e9c14122ae44a95472fb56204e1231b145782a63fab0127ef6c038ee",
+        "last.pt": "b5e4c0b5e0af8bb032bceeb9488de79c644406bcd01144b0c50e04b865be372f"
+      },
+      "annotation_mode": "SOURCE_ANNOTATED",
+      "variant": "full_frame",
+      "training_config_sha256": "ed3a648380853c91d4ce1b2d472edcc3fc093976e9b61e6e3162044889ea24d2",
+      "peak_vram_allocated": 1225648640,
+      "peak_vram_reserved": 2317352960,
+      "amp": true,
+      "metrics_sha256": "39e8beca5897698d997067bb7f06248cbc4bc9d6b80a5a4e1ef2b36496b97ca5",
+      "epochs_logged": 100
+    },
+    "checkpoint_metadata": {
+      "date": "2026-12-07T15:25:28.640663+07:00",
+      "ultralytics_version": "8.4.192",
+      "stored_epoch": -1,
+      "optimizer_stripped": true,
+      "names": {
+        "0": "fruit",
+        "1": "calyx",
+        "2": "pedicel"
+      },
+      "train_metrics": {
+        "metrics/precision(B)": 0.61638,
+        "metrics/recall(B)": 0.59019,
+        "metrics/mAP50(B)": 0.58479,
+        "metrics/mAP50-95(B)": 0.48674,
+        "metrics/precision(M)": 0.61774,
+        "metrics/recall(M)": 0.58752,
+        "metrics/mAP50(M)": 0.58754,
+        "metrics/mAP50-95(M)": 0.44174,
+        "val/box_loss": 0.9148,
+        "val/seg_loss": 2.42424,
+        "val/cls_loss": 1.63291,
+        "val/dfl_loss": 1.29309,
+        "val/sem_loss": 0.0,
+        "fitness": 0.92848
+      },
+      "matching_csv_epochs": [
+        86
+      ]
+    }
+  },
+  "a_roi": {
+    "label": "A ROI",
+    "annotation_mode": "SOURCE_ANNOTATED",
+    "variant": "roi",
+    "run": "v611-source-roi-r2",
+    "dataset": "dataset_v611_source_roi_r2",
+    "sha256": "c38772bd045c63ffd5f084731551129bb067ee9a26e018b033189f641c03bd67",
+    "weights_sha256": {
+      "best.pt": "c38772bd045c63ffd5f084731551129bb067ee9a26e018b033189f641c03bd67",
+      "last.pt": "f699ed920a4d6d78b135721ccea817a2920f2661c584c5a635e9bcb67155a306"
+    },
+    "manifest_sha256": "296396d0df3f293c023ee3f5d51a0b656d9af435733ee03bbfad438c2a2f333d",
+    "requested_settings": {
+      "imgsz": 640,
+      "batch": 4,
+      "epochs": 100,
+      "patience": 20,
+      "seed": 42,
+      "deterministic": true,
+      "amp": true,
+      "workers": 0,
+      "device": 0,
+      "val": true,
+      "save": true,
+      "plots": true,
+      "mosaic": 0.0,
+      "mixup": 0.0,
+      "copy_paste": 0.0,
+      "cutmix": 0.0,
+      "close_mosaic": 0,
+      "degrees": 0.0,
+      "translate": 0.0,
+      "scale": 0.0,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "fliplr": 0.0,
+      "flipud": 0.0,
+      "overlap_mask": false,
+      "mask_ratio": 2
+    },
+    "manifest_split_counts": {
+      "train": 78,
+      "val": 19,
+      "test": 6
+    },
+    "completion": {
+      "status": "PASS",
+      "weights": {
+        "best.pt": "c38772bd045c63ffd5f084731551129bb067ee9a26e018b033189f641c03bd67",
+        "last.pt": "f699ed920a4d6d78b135721ccea817a2920f2661c584c5a635e9bcb67155a306"
+      },
+      "annotation_mode": "SOURCE_ANNOTATED",
+      "variant": "roi",
+      "training_config_sha256": "ed3a648380853c91d4ce1b2d472edcc3fc093976e9b61e6e3162044889ea24d2",
+      "peak_vram_allocated": 1184417792,
+      "peak_vram_reserved": 2323644416,
+      "amp": true,
+      "metrics_sha256": "dd6c230e791c94436aae7dab951e5cf208db7959f4a0d4f4f9243b1d1725eab4",
+      "epochs_logged": 42
+    },
+    "checkpoint_metadata": {
+      "date": "2026-12-07T15:40:13.148765+07:00",
+      "ultralytics_version": "8.4.192",
+      "stored_epoch": -1,
+      "optimizer_stripped": true,
+      "names": {
+        "0": "fruit",
+        "1": "calyx",
+        "2": "pedicel"
+      },
+      "train_metrics": {
+        "metrics/precision(B)": 0.61652,
+        "metrics/recall(B)": 0.53387,
+        "metrics/mAP50(B)": 0.56941,
+        "metrics/mAP50-95(B)": 0.4436,
+        "metrics/precision(M)": 0.61652,
+        "metrics/recall(M)": 0.53387,
+        "metrics/mAP50(M)": 0.56773,
+        "metrics/mAP50-95(M)": 0.42692,
+        "val/box_loss": 1.05738,
+        "val/seg_loss": 2.10685,
+        "val/cls_loss": 1.58014,
+        "val/dfl_loss": 1.40844,
+        "val/sem_loss": 0.0,
+        "fitness": 0.87052
+      },
+      "matching_csv_epochs": [
+        22
+      ]
+    }
+  },
+  "b_full": {
+    "label": "B Full-frame",
+    "annotation_mode": "AUTO_ASSISTED",
+    "variant": "full_frame",
+    "run": "v611-auto-full_frame-r2",
+    "dataset": "dataset_v611_auto_full_frame_r2",
+    "sha256": "ef94d51aa2d05fe152c008b93934d49480fe307708c48fe081dd2136fecc8679",
+    "weights_sha256": {
+      "best.pt": "ef94d51aa2d05fe152c008b93934d49480fe307708c48fe081dd2136fecc8679",
+      "last.pt": "296eea37c5611c62c56148d1fa0e63d43fcedef8348275f307cb1b1bfc82c067"
+    },
+    "manifest_sha256": "ac31a7dbe134887a5d4f0e4be813044cc6b541f460dcc9b60f8f72e5484e11d9",
+    "requested_settings": {
+      "imgsz": 640,
+      "batch": 4,
+      "epochs": 100,
+      "patience": 20,
+      "seed": 42,
+      "deterministic": true,
+      "amp": true,
+      "workers": 0,
+      "device": 0,
+      "val": true,
+      "save": true,
+      "plots": true,
+      "mosaic": 0.0,
+      "mixup": 0.0,
+      "copy_paste": 0.0,
+      "cutmix": 0.0,
+      "close_mosaic": 0,
+      "degrees": 0.0,
+      "translate": 0.0,
+      "scale": 0.0,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "fliplr": 0.0,
+      "flipud": 0.0,
+      "overlap_mask": false,
+      "mask_ratio": 2
+    },
+    "manifest_split_counts": {
+      "train": 26,
+      "val": 6,
+      "test": 26
+    },
+    "completion": {
+      "status": "PASS",
+      "weights": {
+        "best.pt": "ef94d51aa2d05fe152c008b93934d49480fe307708c48fe081dd2136fecc8679",
+        "last.pt": "296eea37c5611c62c56148d1fa0e63d43fcedef8348275f307cb1b1bfc82c067"
+      },
+      "annotation_mode": "AUTO_ASSISTED",
+      "variant": "full_frame",
+      "training_config_sha256": "ed3a648380853c91d4ce1b2d472edcc3fc093976e9b61e6e3162044889ea24d2",
+      "peak_vram_allocated": 1148109824,
+      "peak_vram_reserved": 1849688064,
+      "amp": true,
+      "metrics_sha256": "b489ab39ed200e177a608f7f94df57eacb032ca1c5d22d464982fd5bfe49deb3",
+      "epochs_logged": 24
+    },
+    "checkpoint_metadata": {
+      "date": "2026-12-07T15:54:01.499136+07:00",
+      "ultralytics_version": "8.4.192",
+      "stored_epoch": -1,
+      "optimizer_stripped": true,
+      "names": {
+        "0": "fruit",
+        "1": "calyx",
+        "2": "pedicel"
+      },
+      "train_metrics": {
+        "metrics/precision(B)": 0.26794,
+        "metrics/recall(B)": 0.24709,
+        "metrics/mAP50(B)": 0.27828,
+        "metrics/mAP50-95(B)": 0.2201,
+        "metrics/precision(M)": 0.26794,
+        "metrics/recall(M)": 0.24709,
+        "metrics/mAP50(M)": 0.27963,
+        "metrics/mAP50-95(M)": 0.2365,
+        "val/box_loss": 1.28825,
+        "val/seg_loss": 2.13612,
+        "val/cls_loss": 3.08244,
+        "val/dfl_loss": 1.58746,
+        "val/sem_loss": 0.0,
+        "fitness": 0.4566
+      },
+      "matching_csv_epochs": [
+        4,
+        5
+      ]
+    }
+  },
+  "b_roi": {
+    "label": "B ROI",
+    "annotation_mode": "AUTO_ASSISTED",
+    "variant": "roi",
+    "run": "v611-auto-roi-r2",
+    "dataset": "dataset_v611_auto_roi_r2",
+    "sha256": "b621c707bfb13c5e234c7157465446a13a45f44250a2cba79609eb93d5943752",
+    "weights_sha256": {
+      "best.pt": "b621c707bfb13c5e234c7157465446a13a45f44250a2cba79609eb93d5943752",
+      "last.pt": "02ecbf76e22353be8419b34cb032703068064b368826b5396eb008641cc4f3fc"
+    },
+    "manifest_sha256": "0cf4dc068c2e303cfdca18b27dd13bc873fbaad191c3321f89ae3a27eb3812bd",
+    "requested_settings": {
+      "imgsz": 640,
+      "batch": 4,
+      "epochs": 100,
+      "patience": 20,
+      "seed": 42,
+      "deterministic": true,
+      "amp": true,
+      "workers": 0,
+      "device": 0,
+      "val": true,
+      "save": true,
+      "plots": true,
+      "mosaic": 0.0,
+      "mixup": 0.0,
+      "copy_paste": 0.0,
+      "cutmix": 0.0,
+      "close_mosaic": 0,
+      "degrees": 0.0,
+      "translate": 0.0,
+      "scale": 0.0,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "fliplr": 0.0,
+      "flipud": 0.0,
+      "overlap_mask": false,
+      "mask_ratio": 2
+    },
+    "manifest_split_counts": {
+      "train": 24,
+      "val": 6,
+      "test": 6
+    },
+    "completion": {
+      "status": "PASS",
+      "weights": {
+        "best.pt": "b621c707bfb13c5e234c7157465446a13a45f44250a2cba79609eb93d5943752",
+        "last.pt": "02ecbf76e22353be8419b34cb032703068064b368826b5396eb008641cc4f3fc"
+      },
+      "annotation_mode": "AUTO_ASSISTED",
+      "variant": "roi",
+      "training_config_sha256": "ed3a648380853c91d4ce1b2d472edcc3fc093976e9b61e6e3162044889ea24d2",
+      "peak_vram_allocated": 1149049344,
+      "peak_vram_reserved": 1799356416,
+      "amp": true,
+      "metrics_sha256": "082ac6d8a2c113acadd650a596f4129b32136204d9c5e6728a1793ea536ed798",
+      "epochs_logged": 24
+    },
+    "checkpoint_metadata": {
+      "date": "2026-12-07T15:58:23.406451+07:00",
+      "ultralytics_version": "8.4.192",
+      "stored_epoch": -1,
+      "optimizer_stripped": true,
+      "names": {
+        "0": "fruit",
+        "1": "calyx",
+        "2": "pedicel"
+      },
+      "train_metrics": {
+        "metrics/precision(B)": 0.32916,
+        "metrics/recall(B)": 0.2381,
+        "metrics/mAP50(B)": 0.30173,
+        "metrics/mAP50-95(B)": 0.25394,
+        "metrics/precision(M)": 0.32916,
+        "metrics/recall(M)": 0.2381,
+        "metrics/mAP50(M)": 0.29551,
+        "metrics/mAP50-95(M)": 0.25081,
+        "val/box_loss": 1.24432,
+        "val/seg_loss": 1.97333,
+        "val/cls_loss": 2.96889,
+        "val/dfl_loss": 1.55162,
+        "val/sem_loss": 0.0,
+        "fitness": 0.50475
+      },
+      "matching_csv_epochs": [
+        4,
+        5,
+        6
+      ]
+    }
+  }
+}

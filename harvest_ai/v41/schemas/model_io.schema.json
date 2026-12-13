@@ -1,0 +1,327 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "artifact_kind",
+    "frame_id",
+    "source_sha256",
+    "model_sha256",
+    "entities",
+    "associations",
+    "annotation_status",
+    "PROTOCOL_PENDING",
+    "training_authorized",
+    "execution_authorized",
+    "READY_FOR_CUT"
+  ],
+  "properties": {
+    "schema": {
+      "const": "totet.v41.model_io_proposed_v1"
+    },
+    "artifact_kind": {
+      "enum": [
+        "PREDICTION",
+        "HUMAN_OBSERVATION"
+      ]
+    },
+    "frame_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "model_sha256": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      ]
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "observation_id",
+          "role",
+          "visibility",
+          "bbox",
+          "xy",
+          "visible_segments",
+          "mask_sha256",
+          "evidence_refs",
+          "morphology",
+          "maturity"
+        ],
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "fruit_instance",
+              "calyx",
+              "fruit_attachment",
+              "individual_pedicel",
+              "support_junction",
+              "main_stem",
+              "peduncle",
+              "petiole"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "VISIBLE",
+              "PARTIAL",
+              "OCCLUDED",
+              "UNKNOWN"
+            ]
+          },
+          "bbox": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4
+              }
+            ]
+          },
+          "xy": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "visible_segments": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 2
+            }
+          },
+          "mask_sha256": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "morphology": {
+            "enum": [
+              "ELONGATED_OBSERVED",
+              "ROUND_OR_OTHER",
+              "UNKNOWN",
+              null
+            ]
+          },
+          "maturity": {
+            "enum": [
+              "FULLY_RIPE_OBSERVED",
+              "HALF_RIPE_OBSERVED",
+              "UNRIPE_OBSERVED",
+              "UNKNOWN",
+              null
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "visibility": {
+                  "enum": [
+                    "OCCLUDED",
+                    "UNKNOWN"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "xy": {
+                  "type": "null"
+                },
+                "bbox": {
+                  "type": "null"
+                },
+                "visible_segments": {
+                  "type": "array",
+                  "maxItems": 0
+                },
+                "mask_sha256": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "role": {
+                  "enum": [
+                    "fruit_attachment",
+                    "support_junction"
+                  ]
+                },
+                "visibility": {
+                  "const": "VISIBLE"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "xy": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "role": {
+                  "not": {
+                    "const": "fruit_instance"
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "morphology": {
+                  "type": "null"
+                },
+                "maturity": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "associations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fruit_observation_id",
+          "pedicel_observation_id",
+          "status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "fruit_observation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pedicel_observation_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "UNKNOWN",
+              "AMBIGUOUS",
+              "PREDICTED",
+              "HUMAN_OBSERVED"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "annotation_status": {
+      "const": "UNVERIFIED"
+    },
+    "PROTOCOL_PENDING": {
+      "const": true
+    },
+    "training_authorized": {
+      "const": false
+    },
+    "execution_authorized": {
+      "const": false
+    },
+    "READY_FOR_CUT": {
+      "const": false
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PROPOSED research model I/O; no GT or runtime authorization",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "artifact_kind": {
+            "const": "PREDICTION"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    }
+  ]
+}
